@@ -1,3 +1,4 @@
+import { createGzip } from 'node:zlib';
 import { createServer } from 'node:http';
 import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve, sep } from 'node:path';
@@ -65,11 +66,21 @@ createServer(async (req, res) => {
     const url = new URL('http://127.0.0.1:' + port + req.url);
     if (url.hostname !== '127.0.0.1') throw Error('Invalid hostname');
     const response = await edge.fetch(new Request(url, { headers: req.headers, method: req.method }), env);
-    res.writeHead(response.status, Object.fromEntries(response.headers));
+    const headers = Object.fromEntries(response.headers);
+    const compress = response.body && /^(text|application\/(json|xml|javascript))/.test(headers['content-type'])
+      && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    if (compress) {
+      headers['content-encoding'] = 'gzip';
+      headers.vary = 'Accept-Encoding';
+      delete headers['content-length'];
+    }
+    res.writeHead(response.status, headers);
     if (!response.body) return res.end();
     const body = Readable.fromWeb(response.body);
     res.on('close', () => body.destroy());
-    body.on('error', () => res.destroy()).pipe(res);
+    body.on('error', () => res.destroy());
+    if (compress) body.pipe(createGzip()).pipe(res);
+    else body.pipe(res);
   } catch (e) {
     console.error(e.message);
     res.writeHead(500).end();

@@ -1,3 +1,4 @@
+import { buildSync } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,6 +109,34 @@ function metadataFor(route, rootDir) {
     <style id="seo-route-shell">.seo-route-fallback{max-width:72rem;margin:0 auto;padding:6rem 1.5rem;color:#f4f0e8;background:#07080a;font:16px/1.6 system-ui,sans-serif}.seo-route-fallback a{color:#ffc72c}.seo-route-fallback__status{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ffc72c}</style>`;
 }
 
+// Use the React component as the single source of the initial homepage.
+function renderHomepage(rootDir) {
+  const build = buildSync({
+    stdin: {
+      contents: `
+        import { renderToStaticMarkup } from 'react-dom/server';
+        import { StaticRouter } from 'react-router-dom';
+        import HomePage from './src/pages/HomePage.jsx';
+        process.stdout.write(renderToStaticMarkup(
+          <StaticRouter location="/"><div className="hi-city district-gate city-home"><HomePage /></div></StaticRouter>
+        ));
+      `,
+      resolveDir: rootDir,
+      loader: 'jsx',
+    },
+    jsx: 'automatic',
+    bundle: true,
+    platform: 'node',
+    packages: 'external',
+    format: 'cjs',
+    write: false,
+  });
+  const html = execFileSync(process.execPath, ['--input-type=commonjs', '-'], {
+    cwd: rootDir, input: build.outputFiles[0].contents, encoding: 'utf8',
+  });
+  return '<div id="root">' + html + '</div>';
+}
+
 function fallbackFor(route) {
   const links = route.relatedPaths
     .map((relatedPath) => SEO_ROUTE_BY_PATH.get(relatedPath))
@@ -117,11 +146,15 @@ function fallbackFor(route) {
   return `<div id="root"><main class="seo-route-fallback"><p class="seo-route-fallback__status">${escapeHtml(route.maturity)}</p><h1>${escapeHtml(route.title.replace(/\s*\|.*$/, ''))}</h1><p>${escapeHtml(route.summary)}</p>${links ? `<nav aria-label="Related Hyperion routes"><ul>${links}</ul></nav>` : ''}<p><a href="/contact">Discuss a limited scoped request</a></p></main></div>`;
 }
 
-function renderRouteShell(baseHtml, route, rootDir) {
-  const clean = stripManagedHead(baseHtml);
+function renderRouteShell(baseHtml, route, rootDir, outDir) {
+  const home = route.path === '/';
+  const preload = home ? fs.readdirSync(path.join(outDir, 'assets'))
+    .filter(file => /^(orbitron|montserrat|space-grotesk)-latin-wght-normal-.*\.woff2$/.test(file))
+    .map(file => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`).join('') : '';
+  const clean = stripManagedHead(baseHtml).replace('</head>', preload + '</head>');
   return clean
     .replace('</head>', `${metadataFor(route, rootDir)}\n  </head>`)
-    .replace('<div id="root"></div>', fallbackFor(route));
+    .replace('<div id="root"></div>', home ? renderHomepage(rootDir) : fallbackFor(route));
 }
 
 function writeSitemap(rootDir, outDir) {
@@ -168,7 +201,7 @@ export function generateSeoArtifacts({ rootDir = defaultRoot, outDir = path.join
       ? basePath
       : path.join(outDir, route.path.slice(1), 'index.html');
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.writeFileSync(destination, renderRouteShell(baseHtml, route, rootDir));
+    fs.writeFileSync(destination, renderRouteShell(baseHtml, route, rootDir, outDir));
   }
 
   writeSitemap(rootDir, outDir);

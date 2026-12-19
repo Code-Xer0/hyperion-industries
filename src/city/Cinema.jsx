@@ -37,7 +37,7 @@ export function Film({ id, children }) {
           setOpen(true);
           modal.current.showModal();
         }}
-        aria-label={'Play ' + title + ' film'}
+        aria-label={(children || 'Watch film') + ' 0:' + duration + ' · ' + title}
       >
         <Play size={16} fill="currentColor" /> {children || 'Watch film'} <span>0:{duration}</span>
       </button>

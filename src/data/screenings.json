@@ -42,8 +42,8 @@
     ]
   },
   "gate": {
-    "sha256": "9fb86003451af3eb717c1367faec17ad9aa975f7b1da47ebab5d6b04b56ab423",
-    "bytes": 1288424,
+    "sha256": "18df8fa68e5f1ad4ccee4b1ffd75e04494992e4d217f3ac2bbcd31a0c08a41a5",
+    "bytes": 565738,
     "duration": 8.0,
     "tracks": [
       {
