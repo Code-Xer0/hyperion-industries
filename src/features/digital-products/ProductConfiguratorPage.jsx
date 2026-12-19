@@ -1,3 +1,4 @@
+import { Checkout } from './Purchases';
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
@@ -93,7 +94,7 @@ export default function ProductConfiguratorPage() {
           <div className="product-price-row"><strong>{product.price}</strong><span>one-time · no subscription</span></div>
         </header>
         <div className="product-config-layout">
-          <form className="product-config-form" onSubmit={compilePreview}>
+          <form onChange={() => setPreview(null)} className="product-config-form" onSubmit={compilePreview}>
             <fieldset>
               <legend>1 · Describe the operating environment</legend>
               {fields.map((field) => (
@@ -130,10 +131,8 @@ export default function ProductConfiguratorPage() {
             <h2>What this product prepares</h2>
             <ul>{product.deliverables.map((item) => <li key={item}><CheckCircle2 size={14} />{item}</li>)}</ul>
             {preview && <div className="product-preview-result"><span>VALIDATED PREVIEW</span><p>{preview.summary}</p><code>{preview.artifact_names.join(' · ')}</code></div>}
-            <div className="product-config-terms">
-              <strong>Checkout is still being prepared.</strong>
-              <p>No payment is taken here. Before checkout opens, you will review the generated files, buyer watermark, price, and license. Future major versions are separate purchases. A refund revokes future downloads and regeneration.</p>
-            </div>
+            {preview && <Checkout key={JSON.stringify([productId,values,projections])} productId={productId} configuration={values}
+              projections={Object.keys(projections).filter(id => projections[id])} />}
           </aside>
         </div>
       </main>

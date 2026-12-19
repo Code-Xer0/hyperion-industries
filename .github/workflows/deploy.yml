@@ -1,25 +1,9 @@
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
+name: Verify Hyperion release
+on: [push, pull_request, workflow_dispatch]
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: 'pages'
-  cancel-in-progress: true
-
+  contents: read
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,29 +25,7 @@ jobs:
           npm ci --prefix workers/operator
           npm ci --prefix workers/public-mcp
 
-      - name: Build
-        run: npm run build
-
-      - name: Verify compiled-only public artifact
-        run: npm run public:compiled-check
-
-      - name: Verify public SEO state
-        run: npm run seo:verify
-
-      - name: Verify edge and Worker contracts
-        run: |
-          npm run seo:edge-test
-          npm run operator:check
-          npm run mcp:check
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Verify public pages and Workers
+        run: npm run check
+      - name: Assemble the Cloudflare release
+        run: node scripts/prepare-release.mjs

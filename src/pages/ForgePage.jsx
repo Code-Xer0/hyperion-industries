@@ -56,12 +56,11 @@ export default function ForgePage() {
 
       <main className="forge-flagship">
         <section className="forge-hero">
-          <div className="forge-hero-film" aria-hidden="true"><img src="/assets/cinematic-v2/forge-lab-keyframe.webp" alt="" fetchPriority="high" /></div>
           <div className="forge-hero-shade" />
           <div className="forge-hero-copy">
             <p>HYPERION FORGE · CUSTOM SYSTEMS · ASSESSMENT FIRST</p>
             <h1>The machine should fit<br /><em>the life around it.</em></h1>
-            <span>Workload, room, noise, custody, serviceability, and taste become one reviewable build profile. No generic cart. No invisible compatibility promise.</span>
+            <span>Tell us what you run, where you work and how quiet the machine needs to be. We’ll design a system around those constraints and your budget.</span>
             <div className="forge-hero-actions">
               <Link className="btn btn-gold" to="/forge/configurator?source=forge_district">Start a Forge Build <ArrowRight size={15} /></Link>
               <Link className="btn btn-ghost" to="/build-archive">See completed work</Link>
@@ -69,14 +68,14 @@ export default function ForgePage() {
           </div>
           <div className="forge-hero-posture">
             <strong>THE FORGE SEQUENCE</strong>
-            {['Choose a lane', 'Describe the workload', 'Keep unknowns visible', 'Review with an operator', 'Receive a proposal'].map((item, index) => <span key={item}><b>0{index + 1}</b>{item}</span>)}
+            {['Choose a build', 'Describe the workload', 'Set a budget', 'Review the design', 'Receive a proposal'].map((item, index) => <span key={item}><b>0{index + 1}</b>{item}</span>)}
             <small>REVIEW REQUIRED · NOT A QUOTE</small>
           </div>
         </section>
 
         <section className="forge-lanes" aria-labelledby="forge-lanes-title">
           <div className="forge-section-heading">
-            <div><span>01 · CHOOSE THE PRESSURE</span><h2 id="forge-lanes-title">Start with what the system must do.</h2></div>
+            <div><span>01 · CHOOSE A BUILD</span><h2 id="forge-lanes-title">Start with what the system must do.</h2></div>
             <p>Each lane opens the same editable Forge Concierge. Your selection is a starting point, not a locked bundle.</p>
           </div>
           <div className="forge-lane-grid">
@@ -111,12 +110,18 @@ export default function ForgePage() {
           </div>
         </section>
 
+        <section className="studio-method forge-options">
+          <div><div className="studio-label">Optional integration</div><h2>More than the tower</h2></div>
+          <div><p>Ask about a Tal.OS Desktop setup or a dedicated Pandora Sensor Platform panel for temperature, cooling and load.</p>
+            <div className="studio-actions"><Link to="/talos">Tal.OS Desktop ↗</Link><Link to="/pandora/sensors">Pandora Sensor Platform ↗</Link></div>
+          </div>
+        </section>
         <section className="forge-next">
-          <div><Headphones size={21} /><span>03 · FORGE CONCIERGE</span><h2>Tell us the pressure.<br />We’ll preserve the unknowns.</h2></div>
+          <div><Headphones size={21} /><span>03 · FORGE CONCIERGE</span><h2>What do you need<br />your machine to do?</h2></div>
           <div>
-            <p>The public brief becomes a held-for-review intake record. A human reviews fit before any proposal, invoice, purchase, or build commitment exists.</p>
+            <p>We review your brief before recommending parts or quoting a price. You can leave undecided details open.</p>
             <Link className="btn btn-gold" to="/forge/configurator?source=forge_district">Create the build profile <ArrowRight size={15} /></Link>
-            <Link className="btn btn-ghost" to="/forge/catalog">Compare system lanes</Link>
+            <Link className="btn btn-ghost" to="/forge/catalog">Compare systems</Link>
           </div>
         </section>
       </main>

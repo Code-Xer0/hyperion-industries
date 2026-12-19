@@ -138,8 +138,11 @@ export async function buildOrderSubmission({
   const selection = roles
     .filter((role) => Boolean(selectedIds[role]))
     .map((role) => `${role}:${selectedIds[role]}`);
+  const sensors = ['rackworks','forge'].includes(lane) && fulfillment.sensors === true;
+  const option = sensors ? ' Include a Pandora Sensor Platform compatibility review.' : '';
   const selectionDocument = {
     schema_version: 'hyperion-order-readiness/1',
+    ...(sensors ? { sensors: true } : {}),
     lane,
     requirements,
     selection,
@@ -163,14 +166,14 @@ export async function buildOrderSubmission({
   ];
   const routingAnswers = lane === 'forge'
     ? [
-        answer('desired_outcome', `${requirements.workload.replaceAll('_', ' ')} system staged for fulfillment review`, submittedAt),
+        answer('desired_outcome', `${requirements.workload.replaceAll('_', ' ')} system staged for fulfillment review.${option}`, submittedAt),
         answer('build_surface', 'hardware', submittedAt),
         answer('local_first', 'unknown', submittedAt),
         answer('integration_count', '0', submittedAt),
         answer('constraints', `Budget posture ${requirements.budget}; priority ${requirements.priority}; delivery country ${fulfillment.country}.`, submittedAt),
       ]
     : [
-        answer('deployment_goal', `${lane.replaceAll('_', ' ')} plan staged for site and fulfillment review`, submittedAt),
+        answer('deployment_goal', `${lane.replaceAll('_', ' ')} plan staged for site and fulfillment review.${option}`, submittedAt),
         answer('site_control', 'unknown', submittedAt),
         answer('power_network_readiness', 'partial', submittedAt),
         answer('regulated_environment', 'unknown', submittedAt),

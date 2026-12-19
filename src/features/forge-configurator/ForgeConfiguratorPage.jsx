@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle, ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, Compass,
-  ExternalLink, KeyRound, LoaderCircle, Map, Search, ShieldCheck, Sparkles, X,
+  ExternalLink, KeyRound, LoaderCircle, Map as MapIcon, Search, ShieldCheck, Sparkles, X,
 } from 'lucide-react';
 import contract from '../../../shared/intake/contracts/forms/forge-configurator.form.json';
 import { deriveForgeBuildCandidatesProjection } from '../../../shared/intake/forge-build-candidates.js';
@@ -261,7 +261,7 @@ function RoomKey({
 function Itinerary({ mode, requirements, recommendations, counterfactuals, onToggle, onDeepen, onHandoff, onBack, headingRef }) {
   return (
     <section className="concierge-itinerary" aria-labelledby="itinerary-title">
-      <header><span><Map size={15} /> YOUR ITINERARY</span><h2 id="itinerary-title" tabIndex="-1" ref={headingRef}>A few neighborhoods worth seeing.</h2><p>These are architecture patterns—not a quote, parts list, compatibility verdict, or inventory promise.</p></header>
+      <header><span><MapIcon size={15} /> YOUR ITINERARY</span><h2 id="itinerary-title" tabIndex="-1" ref={headingRef}>A few neighborhoods worth seeing.</h2><p>These are architecture patterns—not a quote, parts list, compatibility verdict, or inventory promise.</p></header>
       <div className="concierge-spots">{recommendations.items.map((item, index) => <ProductCard item={item} primary={index === 0} key={item.slug} />)}</div>
       <section className="concierge-counterfactuals"><span>Try another route</span><h3>What should we lean toward?</h3><div>{COUNTERFACTUALS.map(([id, label, help]) => <button type="button" key={id} className={counterfactuals.includes(id) ? 'is-selected' : ''} onClick={() => onToggle(id)}><strong>{label}</strong><small>{help}</small></button>)}</div><p>These controls preview the public guidance only. Formal Forge Brain scenarios begin after operator handoff.</p></section>
       <section className="concierge-projection"><div><span>Requirements draft</span><strong>{requirements.unresolved.length ? 'Review posture' : 'Ready for operator review'}</strong></div><dl><div><dt>Workload lane</dt><dd>{requirements.workload_profile?.replaceAll('_', ' ') || 'Unresolved'}</dd></div><div><dt>Operating lane</dt><dd>{requirements.operational_lane?.replaceAll('_', ' ') || 'Unresolved'}</dd></div><div><dt>Budget posture</dt><dd>{requirements.budget ? `Up to $${(requirements.budget.parts_ceiling_minor / 100).toLocaleString()}` : 'Operator guidance needed'}</dd></div><div><dt>Unknown policy</dt><dd>Review · never implicit pass</dd></div></dl>{requirements.unresolved.length > 0 && <p><AlertTriangle size={15} /> {requirements.unresolved.length} item{requirements.unresolved.length === 1 ? '' : 's'} remain explicit for operator clarification.</p>}</section>
@@ -297,6 +297,7 @@ export default function ForgeConfiguratorPage() {
   const [searchParams] = useSearchParams();
   const requestedLane = searchParams.get('lane') || '';
   const navigationSource = searchParams.get('source') || '';
+  const setup = new Map([['talos','Tal.OS Desktop setup'], ['pandora_sensors','Pandora Sensor Platform']]).get(navigationSource);
   const lanePrefill = ['catalog', 'forge'].includes(navigationSource) ? CATALOG_LANE_PREFILLS[requestedLane] : null;
   const [bundle, setBundle] = useState(FORGE_GUIDE_FALLBACK);
   const [bundlePosture, setBundlePosture] = useState('bundled_verified');
@@ -359,6 +360,15 @@ export default function ForgeConfiguratorPage() {
       }
     } catch { /* Local recovery is best-effort and never blocks the guide. */ }
   }, []);
+
+  useEffect(() => {
+    if (!setup) return;
+    setAnswers(current => {
+      const prior = Array.isArray(current.workloads) ? current.workloads : [];
+      const interest = 'note:' + setup;
+      return prior.includes(interest) ? current : {...current, workloads:[...prior, interest]};
+    });
+  }, [setup]);
 
   useEffect(() => {
     if (!lanePrefill) return;
@@ -563,7 +573,7 @@ export default function ForgeConfiguratorPage() {
           <section className="concierge-receipt"><Check size={34} /><span>SIGNAL RECEIVED · HELD FOR REVIEW</span><h2>Your itinerary is with the Forge desk.</h2><p>Reference <strong>{receipt.reference}</strong>. No quote, configuration, compatibility verdict, payment, or order was created.</p><div><button type="button" className="forge-button is-ghost" onClick={correct}>Correct with a new revision</button><Link className="forge-button" to="/forge">Return to the Forge</Link></div></section>
         ) : stage === 'welcome' ? (
           <section className="concierge-welcome" aria-labelledby="welcome-title">
-            <div><span><Compass size={15} /> YOUR GUIDE IS READY</span><h2 id="welcome-title">This should feel like a good shop tour, not a tax form.</h2><p>Start with what you want the system to make possible. The Concierge will explain the tradeoffs, show relevant Forge neighborhoods, and keep every unknown visible for a real operator.</p>{lanePrefill && <div className="concierge-catalog-prefill" role="status"><strong>Starting lane: {lanePrefill.label}</strong><span>This is visible and editable. The first Destination question lets you change it.</span></div>}<div className="concierge-welcome-actions"><button type="button" className="forge-button" onClick={() => start('full')}>Take the guided itinerary<ArrowRight size={15} /></button><button type="button" className="forge-button is-ghost" onClick={() => start('express')}>Show me around · 3 questions</button></div><small>{migratedFrom ? 'Your earlier configurator draft was carried forward safely. ' : ''}Guide source: {bundlePosture.replaceAll('_', ' ')} · {bundle.sources.length} curated source lanes.</small></div><ol><li><b>01</b><span>Tell us the destination.</span></li><li><b>02</b><span>Get useful context as the route sharpens.</span></li><li><b>03</b><span>Preview several system neighborhoods.</span></li><li><b>04</b><span>Hand a source-opaque draft to an operator.</span></li></ol>
+            <div><span><Compass size={15} /> YOUR GUIDE IS READY</span><h2 id="welcome-title">Plan your workstation.</h2><p>Tell us what you run, how much space you have and what matters most. We’ll show you possible builds and flag the details that need a closer look.</p>{setup && <p role="status">Added to your workload notes — {setup}. You can edit this in the guide.</p>}{lanePrefill && <div className="concierge-catalog-prefill" role="status"><strong>Starting lane: {lanePrefill.label}</strong><span>This is visible and editable. The first Destination question lets you change it.</span></div>}<div className="concierge-welcome-actions"><button type="button" className="forge-button" onClick={() => start('full')}>Start the full guide<ArrowRight size={15} /></button><button type="button" className="forge-button is-ghost" onClick={() => start('express')}>Show me around · 3 questions</button></div><small>{migratedFrom ? 'Your earlier configurator draft was carried forward safely. ' : ''}Guide source: {bundlePosture.replaceAll('_', ' ')} · {bundle.sources.length} curated source lanes.</small></div><ol><li><b>01</b><span>Describe the workload.</span></li><li><b>02</b><span>Review the tradeoffs.</span></li><li><b>03</b><span>Compare build options.</span></li><li><b>04</b><span>Send your brief to the studio.</span></li></ol>
           </section>
         ) : (
           <div className="concierge-layout">

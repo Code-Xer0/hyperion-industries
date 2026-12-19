@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Shield, Zap } from 'lucide-react';
 import PageShell from '../components/layout/PageShell';
-import { COMMERCE_POSTURE, HYPERION_DIGITAL_PRODUCTS } from '../data/commercialOffers';
+import { HYPERION_DIGITAL_PRODUCTS } from '../data/commercialOffers';
 import './CommercialPage.css';
 
 const customOffers = [
@@ -12,11 +12,6 @@ const customOffers = [
   ['CHR0N.OS', 'Archive intelligence and continuity services', 'Use the public beta yourself or commission assessment, setup, migration, or team continuity.', '/chronos'],
   ['Live Site Series', 'Conversion sites connected to operations', 'Turn the offer, proof, inquiry, and handoff into one deliberate public system.', '/services'],
 ];
-
-function providerLabel(provider, fallback) {
-  if (!provider) return fallback;
-  return provider.configuration === 'configured' ? 'sandbox configured' : 'sandbox setup required';
-}
 
 export default function StorePage() {
   const [readiness, setReadiness] = useState(null);
@@ -32,9 +27,7 @@ export default function StorePage() {
     return () => controller.abort();
   }, []);
 
-  const publicStatus = readiness?.release_state === 'sandbox_ready_for_operator_test'
-    ? 'SANDBOX READY · PAYMENTS NOT ACTIVE'
-    : COMMERCE_POSTURE.public_status;
+  const publicStatus = readiness?.digital_checkout?.enabled ? 'Test checkout available' : 'Preview digital products';
 
   return (
     <PageShell>
@@ -47,20 +40,20 @@ export default function StorePage() {
         <section className="commercial-hero" style={{ '--commercial-hero-image': "url('/assets/forge/media-v1/posters/hyperion-workstation-triptych-1280x720.jpg')" }}>
           <div className="commercial-hero-copy">
             <p className="commercial-kicker">TWO WAYS TO WORK WITH HYPERION</p>
-            <h1>Stratified systems.<br /><em>Two clear doors.</em></h1>
-            <p>Configure a personalized operational asset for sandbox review, or engage Hyperion to build and integrate a complete system. The storefront is being prepared; payment and delivery are not active yet.</p>
+            <h1>Studio tools and<br /><em>custom systems.</em></h1>
+            <p>Start with a tool for your team or ask us to design a system from scratch.</p>
 
             <div className="store-doors-grid" aria-label="Two doors to Hyperion capability">
               <a href="#products" className="store-door-card is-product">
-                <span className="door-tag"><Zap size={12} /> DOOR 01 · PERSONALIZED PRODUCTS</span>
-                <strong>Buy something useful now</strong>
+                <span className="door-tag"><Zap size={12} /> PERSONALIZED PRODUCTS</span>
+                <strong>Preview a digital product</strong>
                 <p>Agent Policy, Flight Pack, and Local + Frontier Routing Starter Kit, compiled for the way you work.</p>
-                <span className="door-link">Three products · $19–49 · sandbox checkout staged <ArrowRight size={13} /></span>
+                <span className="door-link">Three products · $19–49 <ArrowRight size={13} /></span>
               </a>
               <a href="#custom" className="store-door-card is-custom">
-                <span className="door-tag"><Shield size={12} /> DOOR 02 · CUSTOM SYSTEMS</span>
-                <strong>Build something serious with Hyperion</strong>
-                <p>Compose people, AI, software, data, infrastructure, and hardware into one governed operational system.</p>
+                <span className="door-tag"><Shield size={12} /> CUSTOM SYSTEMS</span>
+                <strong>Commission a custom system</strong>
+                <p>Work with us on custom hardware, software, local AI and integration.</p>
                 <span className="door-link">Intake assessment · Scoped proposal <ArrowRight size={13} /></span>
               </a>
             </div>
@@ -71,10 +64,8 @@ export default function StorePage() {
             </div>
           </div>
           <aside className="commercial-rail" aria-label="Public commerce readiness">
-            <header><span className="commercial-status">COMMERCE POSTURE</span><strong>{publicStatus}</strong></header>
-            <article><span>Digital delivery</span><strong>Deterministic compilation · Verified receipts</strong></article>
-            <article><span>Primary interim provider</span><strong>PayPal · {providerLabel(readiness?.providers?.paypal, 'sandbox setup required')}</strong></article>
-            <article><span>Standby provider</span><strong>Stripe · {providerLabel(readiness?.providers?.stripe, 'sandbox setup required')}</strong></article>
+            <header><span className="commercial-status">ORDERING</span><strong>{publicStatus}</strong></header>
+            <article><span>Digital delivery</span><strong>Personalized configuration</strong></article>
             <article><span>Custom work boundary</span><strong>Approved proposal required</strong></article>
           </aside>
         </section>
@@ -83,11 +74,11 @@ export default function StorePage() {
         <section id="products" className="commercial-section">
           <div className="commercial-section-heading">
             <div>
-              <span>01 · DOOR ONE: COMPILED OPERATIONAL ASSETS</span>
+              <span>01 · DIGITAL PRODUCTS</span>
               <h2>Useful products, tailored to the work.</h2>
             </div>
             <p>
-              Each product starts with a short configuration. The compiler validates the requested projections and creates a bounded package. We are preparing sandbox fulfillment before opening checkout.
+              Choose a product, enter your preferences and check the list of files it generates. You can preview the configuration free of charge.
             </p>
           </div>
           <div className="commercial-grid products-grid">

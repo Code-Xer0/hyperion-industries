@@ -6,14 +6,14 @@ import content from '../../site-content/collections/content.json';
 import './SubPage.css';
 
 const entries = [
-  { tag: 'Shipped', title: 'Public site stabilization', desc: 'Core public routes, commercial lanes, proof assets, and contact paths are being tightened for real traffic.' },
-  { tag: 'Building', title: 'Interactive City rooms', desc: 'The public site is moving from stacked pages into bounded rooms with explicit transit and maturity signage.' },
-  { tag: 'Testing', title: 'Archive presentation', desc: 'Heavy proof collections remain in dedicated rooms so performance, focus, and context can be managed separately.' },
+  { tag: 'Preview', title: 'Tal.OS Desktop', desc: 'A 45-second tour follows the native theme from the lock screen to the launcher, Signals and Command.', path: '/talos' },
+  { tag: 'Building', title: 'Pandora Sensor Platform', desc: 'A dedicated panel brings temperature and component load to Forge workstations and Rackworks installations.', path: '/pandora/sensors' },
+  { tag: 'Testing', title: 'Cerberus', desc: 'The touch console brings processor temperature, cooling, uplink history and alerts together on one screen.', path: '/cerberus' },
 ];
 
 const stations = [
   { id: 'current', label: 'Current' },
-  { id: 'shipped', label: 'Shipped' },
+  { id: 'shipped', label: 'Featured' },
   { id: 'next', label: 'Next' },
   { id: 'gaps', label: 'Known Gaps' },
 ];
@@ -21,7 +21,7 @@ const stations = [
 export default function DevDiaryPage() {
   const panels = {
     current: <div className="room-note-grid">{entries.map((entry, index) => <DiaryEntry key={entry.title} entry={entry} index={index} />)}</div>,
-    shipped: <DiaryFocus entry={entries[0]} label="Current public milestone" />,
+    shipped: <DiaryFocus entry={entries[0]} label="Featured preview" />,
     next: (
       <HoverEditor model="content">
         <div className="room-panel-grid">
@@ -57,7 +57,7 @@ function DiaryEntry({ entry, index }) {
     <article className="room-note">
       <span>{String(index + 1).padStart(2, '0')} · {entry.tag}</span>
       <h3>{entry.title}</h3>
-      <p>{entry.desc}</p>
+      <p>{entry.desc}</p>{entry.path && <Link to={entry.path}>View preview ↗</Link>}
     </article>
   );
 }
@@ -65,7 +65,7 @@ function DiaryEntry({ entry, index }) {
 function DiaryFocus({ entry, label }) {
   return (
     <div className="room-panel-grid">
-      <div className="room-panel-copy"><span className="sp-label">{label}</span><h2>{entry.title}</h2><p>{entry.desc}</p></div>
+      <div className="room-panel-copy"><span className="sp-label">{label}</span><h2>{entry.title}</h2><p>{entry.desc}</p>{entry.path && <Link to={entry.path}>View preview ↗</Link>}</div>
       <div className="sp-panel"><div className="sp-status">{entry.tag}</div><p>Public notes describe shipping posture only. Internal source, client state, and operator controls remain outside this room.</p></div>
     </div>
   );

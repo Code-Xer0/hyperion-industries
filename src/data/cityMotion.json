@@ -1,83 +1,76 @@
 {
   "schema": "hyperion.city_motion_manifest.v1",
-  "version": "2026-07-14.1",
+  "version": "2026-12-17.1",
   "assets": {
     "gate": {
       "type": "video",
-      "src": "/assets/city/gate-opener.mp4",
-      "poster": "/assets/city/navigation/hyperion-signal.jpg",
-      "alt": "A cinematic approach through the public Hyperion City gate",
+      "src": "/assets/screening/gate.mp4",
+      "poster": "/assets/screening/gate.webp",
+      "alt": "Hyperion City · Gate",
       "objectPosition": "center",
-      "source": "Hyperion City current gate film",
+      "source": "Hyperion Industries",
       "truthClass": "atmosphere",
-      "status": "interim_video",
-      "commissionedTarget": "/assets/city/districts/gate-loop-v2.mp4"
+      "status": "published"
     },
     "systems": {
-      "type": "image",
-      "src": "/assets/city/navigation/city-transit.webp",
-      "poster": "/assets/city/navigation/city-transit.webp",
-      "alt": "Public Hyperion City transit lines behind the Systems district",
+      "type": "video",
+      "src": "/assets/screening/systems.mp4",
+      "poster": "/assets/screening/systems.webp",
+      "alt": "Hyperion City · Systems",
       "objectPosition": "center",
-      "source": "Hyperion City transit artwork",
+      "source": "Hyperion Industries",
       "truthClass": "atmosphere",
-      "status": "pending_commission",
-      "commissionedTarget": "/assets/city/districts/systems-loop-v1.mp4"
+      "status": "published"
     },
     "infrastructure": {
       "type": "video",
-      "src": "/assets/forge/media-v1/cards/hyperion-operator-environment-card.mp4",
-      "poster": "/assets/forge/media-v1/posters/hyperion-operator-environment-card.jpg",
-      "alt": "Hyperion Forge operator environment and workstation infrastructure",
+      "src": "/assets/screening/infrastructure.mp4",
+      "poster": "/assets/screening/infrastructure.webp",
+      "alt": "Hyperion City · Infrastructure",
       "objectPosition": "center",
-      "source": "Hyperion Forge field media",
-      "truthClass": "product_capture",
-      "status": "interim_video",
-      "commissionedTarget": "/assets/city/districts/infrastructure-loop-v1.mp4"
+      "source": "Hyperion Industries",
+      "truthClass": "atmosphere",
+      "status": "published"
     },
     "identity": {
-      "type": "image",
-      "src": "/assets/city/proof/card-studio-smoke.png",
-      "poster": "/assets/city/proof/card-studio-smoke.png",
-      "alt": "Hyperion Card Studio shipping lane",
+      "type": "video",
+      "src": "/assets/screening/identity.mp4",
+      "poster": "/assets/screening/identity.webp",
+      "alt": "Hyperion City · Identity",
       "objectPosition": "center",
-      "source": "Card Studio route smoke",
-      "truthClass": "product_capture",
-      "status": "pending_commission",
-      "commissionedTarget": "/assets/city/districts/identity-loop-v1.mp4"
+      "source": "Hyperion Industries",
+      "truthClass": "atmosphere",
+      "status": "published"
     },
     "record": {
-      "type": "image",
-      "src": "/assets/city/navigation/city-transit.webp",
-      "poster": "/assets/city/navigation/city-transit.webp",
-      "alt": "Public archive lines in the Hyperion City record district",
+      "type": "video",
+      "src": "/assets/screening/record.mp4",
+      "poster": "/assets/screening/record.webp",
+      "alt": "Hyperion City · Record",
       "objectPosition": "center",
-      "source": "Hyperion City transit artwork",
+      "source": "Hyperion Industries",
       "truthClass": "atmosphere",
-      "status": "pending_commission",
-      "commissionedTarget": "/assets/city/districts/record-loop-v1.mp4"
+      "status": "published"
     },
     "alignment": {
-      "type": "image",
-      "src": "/assets/city/navigation/hyperion-signal.jpg",
-      "poster": "/assets/city/navigation/hyperion-signal.jpg",
-      "alt": "Hyperion public signal converging at the Alignment district",
+      "type": "video",
+      "src": "/assets/screening/alignment.mp4",
+      "poster": "/assets/screening/alignment.webp",
+      "alt": "Hyperion City · Alignment",
       "objectPosition": "center",
-      "source": "Hyperion City signal artwork",
+      "source": "Hyperion Industries",
       "truthClass": "atmosphere",
-      "status": "pending_commission",
-      "commissionedTarget": "/assets/city/districts/alignment-loop-v1.mp4"
+      "status": "published"
     },
     "operators": {
-      "type": "image",
-      "src": "/assets/operators/founders-cross-signal.jpeg",
-      "poster": "/assets/operators/founders-cross-signal.jpeg",
-      "alt": "Approved cross-founder artwork for the Hyperion Operators district",
+      "type": "video",
+      "src": "/assets/screening/operators.mp4",
+      "poster": "/assets/screening/operators.webp",
+      "alt": "Hyperion City · Operators",
       "objectPosition": "center",
-      "source": "Approved Hyperion founders artwork",
-      "truthClass": "approved_public_media",
-      "status": "pending_commission",
-      "commissionedTarget": "/assets/city/districts/operators-loop-v1.mp4"
+      "source": "Hyperion Industries",
+      "truthClass": "atmosphere",
+      "status": "published"
     }
   }
 }

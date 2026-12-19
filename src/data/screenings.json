@@ -1,0 +1,146 @@
+{
+  "alignment": {
+    "sha256": "470598251169a8df4d4cd5eb268ca7e3a613b16c9fcf0cde84b78ab717770457",
+    "bytes": 570813,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "cerberus": {
+    "sha256": "cc01baa1d84ece8854481f43d9475229991429454468f2614f6659e315e571ae",
+    "bytes": 1289554,
+    "duration": 20.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "codec_name": "aac"
+      }
+    ]
+  },
+  "desktop": {
+    "sha256": "4d3dfcfb99c0b7bd887f3f0750eb5aeea2005d3d5bac76c32d6232189a34ef30",
+    "bytes": 6581100,
+    "duration": 45.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "codec_name": "aac"
+      }
+    ]
+  },
+  "gate": {
+    "sha256": "9fb86003451af3eb717c1367faec17ad9aa975f7b1da47ebab5d6b04b56ab423",
+    "bytes": 1288424,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "identity": {
+    "sha256": "a25402493f990a05abe57891e9f0d97fc9f2702eacf1c7790b5b0864a7972e57",
+    "bytes": 538132,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "infrastructure": {
+    "sha256": "9763307db6be8fdef6c297b8fde948fe033f07b3bc841a4879dd6330b977964a",
+    "bytes": 573480,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "operators": {
+    "sha256": "3231ba1a778cb5d587f314a79807eab07a901586ff00205061cd2b3bb230ef82",
+    "bytes": 565821,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "record": {
+    "sha256": "f0d5e3df21d93fd91b40997067319f5c9415d2b324b0babf555df21647e01411",
+    "bytes": 1261005,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "reel": {
+    "sha256": "6d5fa2752d0363f23a83f3201a92bba7836b1114fefe582e9d1c1e983eafa437",
+    "bytes": 2542463,
+    "duration": 17.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "codec_name": "aac"
+      }
+    ]
+  },
+  "sensors": {
+    "sha256": "912e57be02e7843191abcf9f39c444a8f18c2f4f82e61efa6f7aa845ad1e85d3",
+    "bytes": 1482274,
+    "duration": 20.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "codec_name": "aac"
+      }
+    ]
+  },
+  "systems": {
+    "sha256": "4a28bd8e9a2a308279943787ae2353946ee0b737193a0e7ddec2c6c0b651f7b2",
+    "bytes": 560324,
+    "duration": 8.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  }
+}

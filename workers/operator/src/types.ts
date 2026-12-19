@@ -12,6 +12,10 @@ export interface EmailBinding {
 }
 
 export interface Env {
+  DIGITAL_SANDBOX_ENABLED?: string;
+  DIGITAL_TAX_CODE?: string;
+  HYPRM_PUBLIC_ORIGIN?: string;
+  HYPRM_PUBLIC_SERVICE_TOKEN?: string;
   OPENROUTER_API_KEY?: string;
   OPENROUTER_MODEL?: string;
   SITE_ORIGIN?: string;

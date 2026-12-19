@@ -9,6 +9,7 @@ export function ThemeProvider({ children }) {
     if (requested === 'light' || requested === 'dark') return requested;
     const saved = localStorage.getItem('hi_theme');
     if (saved === 'light' || saved === 'dark') return saved;
+    if (!/^\/founders\/victor-amani\/?$/i.test(window.location.pathname)) return 'dark';
     return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   });
 
@@ -16,7 +17,7 @@ export function ThemeProvider({ children }) {
   const brandMark = hyperionMarkForTheme(isLightMode);
 
   useEffect(() => {
-    localStorage.setItem('hi_theme', theme);
+    if (new URLSearchParams(window.location.search).has('theme')) localStorage.setItem('hi_theme', theme);
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     document.body.classList.toggle('theme-light', isLightMode);
@@ -31,7 +32,11 @@ export function ThemeProvider({ children }) {
     favicon.href = isLightMode ? '/favicon-light.svg' : '/favicon-dark.svg';
   }, [theme, isLightMode]);
 
-  const toggleTheme = () => setTheme((current) => current === 'light' ? 'dark' : 'light');
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('hi_theme', next);
+    setTheme(next);
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, isLightMode, brandMark, toggleTheme, setTheme }}>

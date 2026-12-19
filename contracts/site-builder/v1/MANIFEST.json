@@ -34,7 +34,7 @@
     },
     {
       "path": "site-content/collections/content.json",
-      "sha256": "45472da3bd5237e3c8663157e97d4a7f937471e973333d3fa33fac8443f19719"
+      "sha256": "5f5af25789c77f36cd306056c12b1efc3ad5dfcb1b9496931f0197db2a5542b8"
     },
     {
       "path": "site-content/collections/destinations.json",
@@ -42,7 +42,7 @@
     },
     {
       "path": "site-content/collections/gallery.json",
-      "sha256": "71bc6b3ab5f41dede46aa538a801400a2737e66d263081f9e7f85fcba29d1e1f"
+      "sha256": "7093403777bc5fa988069df0a258539b679882fed24888837d85f922b618c9ce"
     },
     {
       "path": "site-content/collections/navigation.json",
@@ -58,7 +58,7 @@
     },
     {
       "path": "site-content/collections/showcase.json",
-      "sha256": "8c94b720a15f33e88272d311ed5ec97d105350767df64a148f8726f707a597db"
+      "sha256": "f118f207c0eae844706b2ebf3682fa93ee4042fef36550b58d8e2a4b3f7a5552"
     },
     {
       "path": "site-content/collections/systems.json",

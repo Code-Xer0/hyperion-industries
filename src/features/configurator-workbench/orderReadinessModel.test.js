@@ -76,3 +76,15 @@ test('submission contains the operator handoff and excludes checkout secrets', a
     assert.equal(serialized.includes(forbidden), false);
   }
 });
+
+test('optional sensors follow Forge and Rackworks briefs without changing Lite Grid', async () => {
+  for (const lane of ['forge','rackworks','lite_grid']) {
+    const payload=await buildOrderSubmission({
+      attempt:{},lane,roles:[],selectedIds:{},requirements:{workload:'gaming'},
+      identity:{name:'Test',email:'test@example.invalid',organization:''},issues:[],fulfillment:{sensors:true},
+      entryUrl:'https://hyperion-industries.dev/pandora/configurator',
+    });
+    const goal=payload.answers.find(entry => ['deployment_goal','desired_outcome'].includes(entry.question_id));
+    assert.equal(goal.value.includes('Pandora Sensor Platform'),lane!=='lite_grid');
+  }
+});

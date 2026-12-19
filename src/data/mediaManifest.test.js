@@ -56,3 +56,24 @@ test('generated posters remain measured concept media rather than product proof'
     assert.equal(statSync(localAsset(poster.src)).size, poster.bytes);
   }
 });
+
+test('district films fit the automatic media budget, all screenings match their reviewed masters', () => {
+  const films = JSON.parse(readFileSync(new URL('./screenings.json',import.meta.url),'utf8'));
+  const motion = JSON.parse(readFileSync(new URL('./cityMotion.json',import.meta.url),'utf8'));
+  assert.equal(Object.keys(motion.assets).length,7);
+  for (const [name,entry] of Object.entries(films)) {
+    const video = readFileSync(localAsset('/assets/screening/'+name+'.mp4'));
+    assert.equal(createHash('sha256').update(video).digest('hex'),entry.sha256);
+    assert.equal(video.length,entry.bytes);
+    assert.ok(video.indexOf('moov') > 0 && video.indexOf('moov') < video.indexOf('mdat'));
+    assert.equal(entry.tracks[0].codec_name,'h264');
+    if (motion.assets[name]) {
+      assert.equal(entry.tracks.length,1);
+      assert.equal(entry.duration,8);
+      assert.ok(video.length+statSync(localAsset(motion.assets[name].poster)).size <= HYPERION_MEDIA_MANIFEST.policy.initial_route_media_budget_bytes);
+    } else {
+      assert.equal(entry.duration,{desktop:45,sensors:20,cerberus:20,reel:17}[name]);
+      assert.equal(entry.tracks[1].codec_name,'aac');
+    }
+  }
+});

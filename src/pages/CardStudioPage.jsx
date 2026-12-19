@@ -41,7 +41,7 @@ const VIEWS = [
 
 const productDetails = {
   card_digital: { note: 'A reviewable digital identity surface for sharing approved contact context.', template: 'axis', tag: 'DIGITAL' },
-  card_pvc_standard: { note: 'Durable matte PVC with NFC and QR posture for everyday introductions.', template: 'pulse', tag: 'PVC · NFC' },
+  card_pvc_standard: { note: 'Durable matte PVC with NFC and QR sharing for everyday introductions.', template: 'pulse', tag: 'PVC · NFC' },
   card_metal_standard: { note: 'A weightier metal NFC card for executive and premium field identity.', template: 'vanguard', tag: 'METAL · NFC' },
 };
 
@@ -148,11 +148,11 @@ export default function CardStudioPage() {
 
       <section className="hcs-library-hero">
         <div>
-          <p><ShieldCheck size={15} /> HYPERION IDENTITY FABRICATION // PUBLIC DESIGN ROOM</p>
-          <h1>Choose the signal.<br /><em>Shape it locally.</em></h1>
+          <p><ShieldCheck size={15} /> HYPERION / CARD STUDIO</p>
+          <h1>Design your card.<br /><em>Share it with a tap.</em></h1>
           <p className="hcs-library-intro">
-            Start from a bounded system, explore fictional demonstrations, or resume a private device-local draft.
-            Designing and submission are public. Every proposal remains immutable and held for operator review.
+            Choose a template, explore sample profiles or continue a draft saved on this device.
+            You’ll review a proof before production.
           </p>
         </div>
         <div className="hcs-library-posture" aria-label="Card Studio posture">
@@ -166,8 +166,8 @@ export default function CardStudioPage() {
 
       <section className="hcs-product-shelf" aria-labelledby="hcs-products-title">
         <div className="hcs-library-section-head">
-          <div><span>00 · CHOOSE THE OBJECT</span><h2 id="hcs-products-title">A real card, a digital twin, and a governed handoff.</h2></div>
-          <div><ConciergeNarration cue="card-checkout" compact /><p className="hcs-payment-readiness"><CreditCard size={13} /> PAYMENTS NOT YET ACTIVE · PAYPAL SANDBOX SETUP · CHECKOUT FOLLOWS APPROVED PROOF</p></div>
+          <div><span>00 · CHOOSE THE OBJECT</span><h2 id="hcs-products-title">Pair a physical card with your digital profile.</h2></div>
+          <div><ConciergeNarration cue="card-checkout" compact /><p className="hcs-payment-readiness"><CreditCard size={13} /> DESIGN PREVIEW · PAYMENTS CLOSED</p></div>
         </div>
         <div className="hcs-product-offers">
           {CARD_CATALOG.items.filter((item) => productDetails[item.sku]).map((item) => {

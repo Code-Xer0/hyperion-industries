@@ -63,7 +63,7 @@ const isObservedAvailable = (item) => {
 function browserRecommendation(item, selected, role, lane, requirements) {
   const previewIssues = compatibility({ ...selected, [role]: item }, lane);
   if (previewIssues.length) return { score: 0, fit: 'blocker', authority: 'browser_preview' };
-  const authoritative = item.recommendation?.authority === 'hypom';
+  const authoritative = item.recommendation?.authority === 'hypom' && typeof item.recommendation.fit_posture === 'string';
   if (authoritative) return {
     score: item.recommendation.score_basis_points,
     fit: item.recommendation.fit_posture,
@@ -280,7 +280,7 @@ export default function ConfiguratorWorkbench({ lane }) {
             ),
           };
       setCatalog((current) => reconcileCatalog(current, fallback.items, selectedIds, fallback.generated_at || new Date().toISOString()));
-      setSourcePosture(fallback.source_posture);
+      setSourcePosture(fallback.source_posture || 'bundled_preview');
       setCatalogMeta({
         total: fallback.pagination?.total ?? fallback.items.length,
         generatedAt: fallback.generated_at || null,
@@ -448,8 +448,8 @@ export default function ConfiguratorWorkbench({ lane }) {
   const meta = forge
     ? { eyebrow: 'HYPERION // FORGE BUILD BENCH', heading: 'Build it with the whole map visible.', copy: 'Compare components, see every price source and fit check move, then create an immutable engineering draft.', back: '/forge/configurator', canonical: '/forge/configurator/build' }
     : rack
-      ? { eyebrow: 'HYPERION // PANDORA RACKWORKS', heading: 'Lay out the rack before the room pays for it.', copy: 'Shape nodes, fabric, power, and enclosure capacity with explicit site-review posture.', back: '/pandora', canonical: '/pandora/configurator' }
-      : { eyebrow: 'HYPERION // PANDORA LITE GRID', heading: 'Compose a small fleet as one system.', copy: 'Explore compact nodes, fabric, frames, and circuit headroom without pretending a draft is a deployment.', back: '/pandora-lite', canonical: '/pandora-lite/configurator' };
+      ? { eyebrow: 'HYPERION // PANDORA RACKWORKS', heading: 'Plan a Rackworks system.', copy: 'Choose nodes, networking, power and enclosure capacity. The studio will check your plan against the site.', back: '/pandora', canonical: '/pandora/configurator' }
+      : { eyebrow: 'HYPERION // PANDORA LITE GRID', heading: 'Compose a small fleet as one system.', copy: 'Compare compact nodes, networking, frames and available power for a proposed installation.', back: '/pandora-lite', canonical: '/pandora-lite/configurator' };
 
   return (
     <main className={`configurator-workbench is-${lane}`}>
@@ -494,7 +494,7 @@ export default function ConfiguratorWorkbench({ lane }) {
           </nav>
           <section className="bench-catalog">
             <header>
-              <div><span>NOW VISITING</span><h2>{LABELS[selectedRole]}</h2><small>{ranked.length} matching option{ranked.length === 1 ? '' : 's'} · ranked for {requirements.workload.replaceAll('_', ' ')}</small></div>
+              <div><span>NOW VISITING</span><h2>{LABELS[selectedRole]}</h2><small>{ranked.length} matching option{ranked.length === 1 ? '' : 's'} · ranked for {forge ? requirements.workload.replaceAll('_', ' ') : rack ? 'Rackworks' : 'Lite Grid'}</small></div>
               <div className="bench-catalog-tools">
                 <label className="bench-search"><Search size={15} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${LABELS[selectedRole].toLowerCase()}…`} /></label>
                 <label className="bench-sort"><SlidersHorizontal /><select value={catalogSort} onChange={(event) => setCatalogSort(event.target.value)}><option value="recommended">Recommended</option><option value="price_asc">Price low to high</option><option value="price_desc">Price high to low</option><option value="name">Manufacturer / model</option></select></label>

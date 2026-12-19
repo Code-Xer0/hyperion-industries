@@ -116,10 +116,10 @@
     "description": ""
   },
   {
-    "codename": "Kuda R3 (Current)",
+    "codename": "Kuda R3 (2024)",
     "generation": "Gen 2024",
     "hardwareClass": "Flagship",
-    "status": "Live",
+    "status": "Archived",
     "image": "/assets/builds/20240801_103140.jpg",
     "focalX": "54%",
     "focalY": "42%",
@@ -131,6 +131,6 @@
       "Lian Li",
       "Nzxt"
     ],
-    "description": "Flagship Gaming rig."
+    "description": "Flagship gaming build photographed in 2024."
   }
 ]

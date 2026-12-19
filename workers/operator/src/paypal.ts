@@ -91,7 +91,7 @@ export async function createPayPalOrder(
         paypal: {
           experience_context: {
             user_action: 'PAY_NOW',
-            shipping_preference: 'GET_FROM_FILE',
+            shipping_preference: input.referenceId.startsWith('pur_') ? 'NO_SHIPPING' : 'GET_FROM_FILE',
             return_url: input.returnUrl,
             cancel_url: input.cancelUrl,
           },

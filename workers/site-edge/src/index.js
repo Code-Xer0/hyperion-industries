@@ -1,3 +1,4 @@
+import { releaseOrigin } from './media.js';
 import { SEO_REDIRECTS, SEO_ROUTE_BY_PATH } from '../../../src/data/seoRoutes.js';
 import { catalogStarter } from '../../../shared/card-studio/studio-catalog.js';
 import { handleForgeGuide } from './forge-guide.js';
@@ -122,7 +123,8 @@ export async function handleRequest(request, originFetch = fetch, env = {}, exte
 export default {
   async fetch(request, env) {
     const pathname = new URL(request.url).pathname;
-    const response = await handleRequest(request, fetch, env, fetch);
+    const origin = env.ASSETS ? (asset) => releaseOrigin(asset, env) : fetch;
+    const response = await handleRequest(request, origin, env, fetch);
     const headers = new Headers(response.headers);
     headers.set('x-hyperion-edge-active', 'hyperion-site-edge');
     headers.set('x-hyperion-edge-path', pathname);

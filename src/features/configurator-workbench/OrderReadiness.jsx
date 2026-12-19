@@ -59,6 +59,7 @@ export default function OrderReadiness({
     timing: 'as_soon_as_ready',
     mode: 'pickup_or_ship',
     marketplaceOptIn: false,
+    sensors: lane === 'rackworks' && new URLSearchParams(window.location.search).get('source') === 'pandora_sensors',
   });
   const [consent, setConsent] = useState(false);
   const [reviewed, setReviewed] = useState(false);
@@ -160,7 +161,7 @@ export default function OrderReadiness({
       <header className="order-desk-header">
         <div>
           <span><PackageCheck size={15} /> HYPERION // PURCHASE DESK</span>
-          <h2 id="purchase-desk-title">Take this build from tray to fulfillment.</h2>
+          <h2 id="purchase-desk-title">Request a build review.</h2>
           <p>One decisive handoff preserves the exact selection and opens an operator-owned path to compatibility, live offers, payable totals, and merchant release.</p>
         </div>
         <div className="order-readiness-score" data-ready={readiness.canStage}>
@@ -187,7 +188,7 @@ export default function OrderReadiness({
       <div className="order-desk-body">
         <div className="order-commitment">
           <span>WHAT THIS CLICK DOES</span>
-          <h3>It creates the real fulfillment trail—not a pretend order.</h3>
+          <h3>What happens after you send your request</h3>
           <ol>
             <li><CheckCircle2 /><div><strong>Preserves this system</strong><p>The selected IDs and requirements are hashed into the operator request.</p></div></li>
             <li><RefreshCw /><div><strong>Queues the five-minute refresh</strong><p>Exact listings, availability, shipping, tax, and condition are rechecked before a quote.</p></div></li>
@@ -210,11 +211,15 @@ export default function OrderReadiness({
             <label><span>Purchase timing</span><select value={fulfillment.timing} onChange={(event) => updateFulfillment('timing', event.target.value)}><option value="as_soon_as_ready">As soon as it clears review</option><option value="within_30_days">Within 30 days</option><option value="planning">Planning posture</option></select></label>
             <label><span>Fulfillment</span><select value={fulfillment.mode} onChange={(event) => updateFulfillment('mode', event.target.value)}><option value="pickup_or_ship">Best verified option</option><option value="ship">Ship</option><option value="pickup">Pickup where eligible</option><option value="operator_guidance">Guide me</option></select></label>
           </div>
+          {['rackworks','forge'].includes(lane) && <label className="order-check">
+            <input type="checkbox" checked={fulfillment.sensors} onChange={event => updateFulfillment('sensors',event.target.checked)} />
+            Include the optional Pandora Sensor Platform in my review. Compatibility and price are confirmed separately.
+          </label>}
           <label className="order-check"><input type="checkbox" checked={fulfillment.marketplaceOptIn} onChange={(event) => updateFulfillment('marketplaceOptIn', event.target.checked)} /><span><strong>Include marketplace listings for review</strong><small>New retailer-direct inventory remains the default. Marketplace condition, seller, warranty, and return posture stay visible.</small></span></label>
           <label className="order-check"><input type="checkbox" checked={reviewed} onChange={(event) => { resetAttempt(); setReviewed(event.target.checked); }} /><span><strong>I reviewed this system and the open gates.</strong><small>This is an operator request, not approval of a quote or compatibility promise.</small></span></label>
           <label className="order-check"><input type="checkbox" checked={consent} onChange={(event) => { resetAttempt(); setConsent(event.target.checked); }} /><span><strong>I consent to Hyperion processing this fulfillment request.</strong><small>No marketing consent is collected.</small></span></label>
           <button type="submit" disabled={state === 'submitting' || !readiness.canStage}>
-            {state === 'submitting' ? <><LoaderCircle className="bench-spin" />Opening fulfillment trail…</> : <>Stage with the purchase desk<ArrowRight /></>}
+            {state === 'submitting' ? <><LoaderCircle className="bench-spin" />Sending request…</> : <>Send for review<ArrowRight /></>}
           </button>
           <footer><LockKeyhole /><span>Held for operator review · idempotent handoff · no payment or order execution</span></footer>
         </form>

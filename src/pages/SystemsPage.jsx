@@ -1,3 +1,4 @@
+import { ProductShelf } from '../city/Showroom';
 import { Link } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 import RoomShell from '../components/portal/RoomShell';
@@ -226,6 +227,7 @@ export default function SystemsPage() {
   const panels = {
     directory: (
       <div className="systems-room-directory">
+        <ProductShelf />
         <div className="systems-room-intro"><span className="sp-label">Public Systems Directory</span><h2>{content.systems.hero.title}</h2><p>{content.systems.hero.lead}</p></div>
         <div className="sp-grid-3">{systems.map((system) => <SystemCard key={system.id} system={system} compact />)}</div>
       </div>
@@ -251,7 +253,7 @@ export default function SystemsPage() {
   return (
     <PageShell>
       <HoverEditor model="content">
-        <RoomShell eyebrow="Stratified Systems / Operating configurations" title="Systems" summary={content.systems.hero.lead} status="MATURITY-LABELED PUBLIC MAP" tone="map" stations={[{ id: 'directory', label: 'Domains' }, { id: 'configurations', label: 'Configurations' }, { id: 'proof', label: 'Public Proof' }, { id: 'research', label: 'Research' }, { id: 'authority', label: 'Authority' }]} panels={panels} defaultStation="directory" className="systems-room-shell" />
+        <RoomShell eyebrow="Stratified Systems / Operating configurations" title="Systems" summary={content.systems.hero.lead} status="PRODUCT DIRECTORY" tone="map" stations={[{ id: 'directory', label: 'Products' }, { id: 'configurations', label: 'Configurations' }, { id: 'proof', label: 'Archive tools' }, { id: 'research', label: 'Research' }, { id: 'authority', label: 'Principles' }]} panels={panels} defaultStation="directory" className="systems-room-shell" />
       </HoverEditor>
 
       {/* Dev-only inline systems manager */}

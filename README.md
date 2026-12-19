@@ -1,16 +1,44 @@
-# React + Vite
+# Hyperion Industries
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The public site uses React and Vite with separate Cloudflare Workers for page routing, operator services and public retrieval. The release workflow verifies builds. It does not publish or change DNS.
 
-Currently, two official plugins are available:
+## Test a release locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node 24. Install the three locked dependency sets and run the full check before packaging.
 
-## React Compiler
+```sh
+npm ci
+npm ci --prefix workers/operator
+npm ci --prefix workers/public-mcp
+npm run check
+node scripts/prepare-release.mjs
+node scripts/preview-release.mjs
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open [the local preview](http://127.0.0.1:4173). It runs the site router with local files and a read-only media adapter. POST requests, real account access, order placement and outgoing email are unavailable. The preview serves the release selected when the server started. Restart it after packaging a new build.
 
-## Expanding the ESLint configuration
+## Public media
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The 45-second desktop tour uses the native Tal.OS theme preview. The two 20-second demos run the Pandora and Cerberus interfaces on synthetic data. The studio reel combines them. Music comes from the existing Hyperion score. Seven silent district loops use the studio’s city and workspace artwork. Raw frames, rendering tools, local configuration and personal profiles stay outside the release kit.
+
+The media tests verify checksums, track types, automatic loading budgets and fast-start MP4 layout. The product videos load on request. The gallery and archive keep separate navigation. Victor’s profile bypasses the refreshed shell.
+
+## Release and rollback
+
+Each package in `.release` includes a Worker configuration, compiled static files, a path index and content-addressed media. The index maps original public URLs to immutable objects in the private R2 bucket `hyperion-industries-media`. Keep previous indexes, objects, Worker versions and the existing Pages origin available for rollback.
+
+With Wrangler available, a local packaging check requires no publication.
+
+```sh
+wrangler deploy --dry-run --config "$(cat .release/current)/wrangler.toml"
+```
+
+An authorized cutover requires an authenticated account, the correct zone, the private bucket, existing service bindings and a recorded rollback version. Run the release assembler with `--upload` only for that cutover. It stages the media before writing the current release pointer. Deploy the generated configuration only after verifying the staged objects. Verify the new URLs, original aliases, 404s, account and intake service status, and a byte range for every film. A rollback restores the previous Worker version and its index. Preserve the separate API and public MCP routes.
+
+## Commerce test scope
+
+The digital purchase endpoints require migration 0008 after 0007 in an isolated D1 database. Checkout defaults to off. Enable only for sandbox exercises with `DIGITAL_SANDBOX_ENABLED`, an approved `DIGITAL_TAX_CODE`, Stripe test credentials and signing secret, and a configured HypRM account service. PayPal additionally requires sandbox credentials and webhook ID. The verified account projection must supply an active session, account reference, display name and verified email. Missing verification blocks purchase and download.
+
+Quotes use server prices and US billing addresses for Stripe Tax calculations. Checkout requires a fresh quote. The account area returns a JSON file bundle only for paid purchases. A refund revokes access and a dispute suspends it. Review abandoned or ambiguous attempts before retrying. Operator-approved custom proposals can specify a deposit and a separately released balance against the original revision. Card Studio retains its proof and price checks.
+
+This branch has no production checkout activation. Real provider sandbox callbacks, tax reconciliation, verified account integration, refund handling and policy approval remain release checks before any live payments.

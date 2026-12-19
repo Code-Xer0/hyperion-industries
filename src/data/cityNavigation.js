@@ -113,7 +113,9 @@ export const cityFamilies = [
         keywords: ['rack', 'nodes', 'power', 'fabric', 'topology', 'configurator'],
         previewMedia: forgeVideo('gpu-telemetry', 'Pandora Rackworks planning surface'),
       }),
-      route('/talos', 'Tal.OS Control Tower', 'infrastructure', { keywords: ['talos', 'control plane', 'governance'], previewMedia: forgeVideo('operator-console', 'Hyperion operator console and control surfaces') }),
+      route('/talos', 'Tal.OS Desktop', 'infrastructure', { keywords: ['desktop', 'linux', 'control tower'], previewImage: '/assets/screening/desktop-954.webp' }),
+      route('/pandora/sensors', 'Pandora Sensor Platform', 'infrastructure', { keywords: ['forge', 'rackworks', 'telemetry'], previewImage: '/assets/screening/sensors-85.webp' }),
+      route('/cerberus', 'Cerberus', 'infrastructure', { keywords: ['touchscreen', 'raspberry pi'], previewImage: '/assets/screening/cerberus-85.webp' }),
       route('/succession', 'Lifecycle Succession', 'infrastructure', { keywords: ['gpu', 'migration', 'doctrine'], previewMedia: forgeVideo('workspace-systems', 'Hyperion workspace systems in the Forge environment') }),
       route('/pandora-lite', 'Pandora Lite', 'infrastructure', { keywords: ['civic', 'concept', 'second life'], previewMedia: forgeVideo('custom-workstation', 'Custom Hyperion workstation build detail') }),
       route('/pandora-lite/configurator', 'Pandora Lite Grid Configurator', 'infrastructure', {
@@ -157,7 +159,8 @@ export const cityFamilies = [
       route('/alignment', 'Alignment Hall', 'alignment', { keywords: ['partners', 'grants', 'customers'] }),
       route('/contact', 'Contact Signal', 'alignment', { status: 'PUBLIC SIGNAL', keywords: ['inquiry', 'support', 'email'] }),
       route('/newsletter', 'Newsletter', 'alignment', { status: 'STAGED', tone: 'concept', utility: true }),
-      route('/store', 'Products', 'alignment', { status: 'SANDBOX PREPARATION', tone: 'concept', utility: true }),
+      route('/services', 'Services', 'alignment', { status: 'BY INQUIRY', keywords: ['software', 'integration', 'websites', 'local AI'] }),
+      route('/store', 'Store', 'alignment', { status: 'PRODUCT PREVIEWS', tone: 'concept', utility: true }),
     ],
   },
   {

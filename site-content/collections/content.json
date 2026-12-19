@@ -51,12 +51,12 @@
     "hero": {
       "eyebrow": "Gallery",
       "title": "Signals, cards, renders, and field pieces.",
-      "lead": "Hyperion gallery: build cards, product cards, visuals, showcase pieces, and cinematic previews."
+      "lead": "Product films, interface studies and selected artwork from the studio."
     },
     "operatorHero": {
-      "image": "/assets/operators/deus-x-terminal-frame.png",
-      "title": "From The Forge",
-      "desc": "Completed Loadouts and Deployments."
+      "image": "/assets/screening/desktop-954.webp",
+      "title": "On the bench",
+      "desc": "Tal.OS Desktop, Pandora Sensor Platform and Cerberus in a 17-second reel. All readings are simulated."
     },
     "mediaStrip": {
       "image1": "/assets/uploads/chatgpt-1749167849728.jpg",
@@ -67,11 +67,11 @@
     "hero": {
       "eyebrow": "Assessment entry",
       "title": "Start with the continuity failure.",
-      "lead": "Tell Hyperion what keeps getting lost, rediscovered, rebuilt, or handed off badly. We will route the request to a bounded assessment, build, identity, support, or relationship lane."
+      "lead": "Talk to the team about a new build, software project, partnership or existing installation."
     },
     "instructions": {
       "title": "What to include.",
-      "desc": "Share the problem, current environment, affected people or systems, known evidence, constraints, and what a useful first artifact would be. Do not send credentials, private archives, restricted logs, or sensitive records."
+      "desc": "Include what you use today, what you need to change and any deadlines. Keep passwords and confidential records out of your message."
     }
   },
   "store": {
@@ -83,7 +83,7 @@
     "hero": {
       "eyebrow": "Lab notes",
       "title": "What's currently in the oven.",
-      "lead": "The development trail for Hyperion systems, forge work, roadmap notes, and behind-the-scenes updates. More to come soon!"
+      "lead": "Notes from the studio on desktop software, system monitoring and hardware integration."
     },
     "roadmap": {
       "title": "Light the path.",
@@ -94,7 +94,7 @@
     "hero": {
       "eyebrow": "Artifact Archive",
       "title": "Classified hardware.",
-      "lead": "A curated archive of premium custom builds by Hyperion Industries. Every machine hand-built, tuned, and documented."
+      "lead": "A record of the workstations we built and the parts we chose for each generation."
     },
     "footer": {
       "title": "More builds incoming.",
@@ -104,13 +104,13 @@
   "newsletter": {
     "badge": "Signal Pending",
     "title": "Newsletter",
-    "desc": "Release notes, build drops, and product updates when the signal goes live. The broadcast system is being staged — not rushed."
+    "desc": "See the latest workstation builds, product previews and notes from the lab."
   },
   "systems": {
     "hero": {
       "eyebrow": "Stratified Systems",
-      "title": "Connect the layers that matter.",
-      "lead": "Hyperion integrates business logic, human workflow, agents, applications and data, identity and governance, infrastructure, and physical operations. Continuity preserves state and capability as people, tools, and conditions change."
+      "title": "Software and hardware",
+      "lead": "Explore current builds, request a demonstration or follow the systems still in development."
     },
     "active": {
       "title": "Active Systems"

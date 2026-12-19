@@ -16,7 +16,7 @@ export default function AmbientCityLayer() {
   }, [ambient.id, ambient.primary, ambient.secondary]);
 
   // Founder dossiers own their bespoke canvas and pointer-lighting system.
-  if (founderOwnsCanvas) return null;
+  if (founderOwnsCanvas || !pathname.startsWith('/dev/')) return null;
 
   return (
     <SingularityBackground

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Film } from '../city/Cinema';
 import { Link } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 import RoomShell from '../components/portal/RoomShell';
@@ -314,7 +315,7 @@ export default function BuildArchivePage() {
   return (
     <PageShell>
       <HoverEditor model="content">
-        <RoomShell eyebrow="Public Record / Forge" title="Build Archive" summary={content.buildarchive.hero.lead} status="PUBLIC ARCHIVE" tone="inquiry" stations={[{ id: 'browse', label: 'Browse' }, { id: 'posture', label: 'Posture' }, { id: 'inquiry', label: 'Inquiry' }]} panels={panels} defaultStation="browse" className="archive-room-shell" />
+        <RoomShell eyebrow="Public Record / Forge" title="Build Archive" actions={<Film id="reel">Current work</Film>} summary={content.buildarchive.hero.lead} status="PUBLIC ARCHIVE" tone="inquiry" stations={[{ id: 'browse', label: 'Browse' }, { id: 'posture', label: 'About' }, { id: 'inquiry', label: 'Inquiry' }]} panels={panels} defaultStation="browse" className="archive-room-shell" />
       </HoverEditor>
 
       {/* Dev-only inline build manager */}

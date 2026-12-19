@@ -53,6 +53,7 @@ const interactiveSelector = 'a[href], button:not([disabled]), [role="button"], [
 
 export default function Nav() {
   const location = useLocation();
+  const original = /^\/founders\/victor-amani\/?$/i.test(location.pathname);
   const navigate = useNavigate();
   const { isLightMode, brandMark, toggleTheme } = useTheme();
   const operatorPilot = useOperatorPilot();
@@ -350,9 +351,14 @@ export default function Nav() {
         </Link>
 
         <div className="nav-primary-links">
-          <Link to="/forge">Forge</Link>
+          {original ? <><Link to="/forge">Forge</Link>
           <Link to="/card-studio">Card Studio</Link>
-          <Link to="/build-archive">Proof</Link>
+          <Link to="/build-archive">Proof</Link></> : <>
+            <Link to="/systems">Products</Link>
+            <Link to="/services">Services</Link>
+            <Link to="/gallery">Work</Link>
+            <Link to="/store">Store</Link>
+          </>}
           <button
             type="button"
             className="nav-compact-city"
@@ -363,8 +369,9 @@ export default function Nav() {
             <MapPinned size={15} aria-hidden="true" /> City Map
           </button>
         </div>
-        <Link to="/forge/configurator" className="nav-forge-action">Start a Forge Build</Link>
-        <Link to="/forge/configurator" className="nav-mobile-forge">Forge Inquiry</Link>
+        {!original && <button type="button" className="studio-score" aria-label="Studio soundtrack" aria-pressed={soundEnabled} onClick={toggleSoundtrack}>{soundEnabled ? <Volume2 size={17}/> : <VolumeX size={17}/>}</button>}
+        <Link to={original ? '/forge/configurator' : '/intake'} className="nav-forge-action">{original ? 'Start a Forge Build' : 'Start a project'}</Link>
+        <Link to={original ? '/forge/configurator' : '/intake'} className="nav-mobile-forge">{original ? 'Forge Inquiry' : 'Start a project'}</Link>
         <button
           ref={mobileMenuButtonRef}
           type="button"
@@ -405,8 +412,9 @@ export default function Nav() {
                 </div>
                 <div className="mobile-nav-group">
                   <span>Explore</span>
-                  <Link to="/store" onClick={closeMobileMenu}>Buy something useful now · Products</Link>
+                  <Link to="/store" onClick={closeMobileMenu}>{original ? 'Buy something useful now · Products' : 'Store'}</Link>
                   <Link to="/forge" onClick={closeMobileMenu}>The Forge</Link>
+                  {!original && <><Link to="/services" onClick={closeMobileMenu}>Services</Link><Link to="/talos" onClick={closeMobileMenu}>Tal.OS Desktop</Link><Link to="/pandora" onClick={closeMobileMenu}>Pandora Rackworks</Link><Link to="/gallery" onClick={closeMobileMenu}>Gallery</Link></>}
                   <Link to="/card-studio" onClick={closeMobileMenu}>Card Studio</Link>
                   <Link to="/forge/catalog" onClick={closeMobileMenu}>Forge Catalog</Link>
                   <Link to="/build-archive" onClick={closeMobileMenu}>Proof</Link>
@@ -432,7 +440,7 @@ export default function Nav() {
       <audio
         ref={soundtrackRef}
         src={scoreTrack.audio}
-        preload="metadata"
+        preload={original ? 'metadata' : 'none'}
         loop
         onPlay={() => setSoundEnabled(true)}
         onPause={() => setSoundEnabled(false)}
@@ -461,7 +469,7 @@ export default function Nav() {
               transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
             >
               <div className="city-launcher-scene" aria-hidden="true">
-                {previewMedia.type !== 'video' && (
+                {previewMedia.type !== 'video' && !navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches && (
                   <video
                     src={cityMotionManifest.assets.gate.src}
                     poster={cityMotionManifest.assets.gate.poster}

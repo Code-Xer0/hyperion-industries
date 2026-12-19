@@ -2,6 +2,9 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useParams } from 'react-router-dom';
 import Nav from './components/layout/Nav';
 import Footer from './components/layout/Footer';
+import Cinema, { CityFooter } from './city/Cinema';
+import Showroom from './city/Showroom';
+import './city/studio.css';
 import HomePage from './pages/HomePage';
 const FoundersPage = lazy(() => import('./pages/FoundersPage'));
 const FounderPage = lazy(() => import('./pages/FounderPage'));
@@ -109,7 +112,7 @@ function OperatorPilotMount() {
 function PublicFooterMount() {
   const { pathname } = useLocation();
   if (pathname === '/account' || pathname === '/intake/resume' || pathname.startsWith('/editor') || pathname.startsWith('/dev/')) return null;
-  return <Footer />;
+  return /^\/founders\/victor-amani\/?$/i.test(pathname) ? <Footer /> : <CityFooter />;
 }
 
 function ContentOrNotFoundRoute() {
@@ -126,6 +129,7 @@ export default function App() {
         <OperatorPilotProvider>
           <EditorProvider>
             <BrowserRouter>
+            <Cinema>
             <Suspense fallback={null}><AmbientCityLayer /></Suspense>
             <Nav />
             <Suspense fallback={null}>
@@ -146,8 +150,10 @@ export default function App() {
               <Route path="/account" element={<ClientAccountPage />} />
               <Route path="/chronos" element={<ChronosPage />} />
               <Route path="/forge" element={<ForgePage />} />
-              <Route path="/pandora" element={<DistrictPage districtId="pandora" />} />
-              <Route path="/talos" element={<DistrictPage districtId="talos" />} />
+              <Route path="/pandora" element={<Showroom key="pandora" id="pandora" />} />
+              <Route path="/talos" element={<Showroom key="talos" id="talos" />} />
+              <Route path="/pandora/sensors" element={<Showroom key="sensors" id="sensors" />} />
+              <Route path="/cerberus" element={<Showroom key="cerberus" id="cerberus" />} />
               <Route path="/identity" element={<DistrictPage districtId="identity" />} />
               <Route path="/mnemos" element={<DistrictPage districtId="mnemos" />} />
               <Route path="/software-estate" element={<DistrictPage districtId="software-estate" />} />
@@ -183,6 +189,7 @@ export default function App() {
             <OperatorPilotMount />
             {isDev && <EditModeToggle />}
             {isDev && <EditorModal />}
+            </Cinema>
             </BrowserRouter>
           </EditorProvider>
         </OperatorPilotProvider>

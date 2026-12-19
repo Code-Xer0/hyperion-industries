@@ -1,3 +1,4 @@
+import { purchaseRoute } from "./purchases";
 import { handleChat } from "./chat";
 import {
   handleCardCatalog,
@@ -62,6 +63,11 @@ const ROUTES = new Map([
   ["/api/card-studio/webhooks/shopify", "POST"],
   ["/api/commerce/readiness", "GET"],
   ["/api/commerce/products/preview", "POST"],
+  ["/api/commerce/products/quote", "POST"],
+  ["/api/commerce/products/checkout", "POST"],
+  ["/api/commerce/products/history", "GET"],
+  ["/api/commerce/products/download", "POST"],
+  ["/api/commerce/products/return", "GET"],
   ["/api/commerce/operator/commands", "POST"],
   ["/api/commerce/paypal/return", "GET"],
   ["/api/commerce/paypal/cancel", "GET"],
@@ -186,6 +192,7 @@ export function createWorker(overrides: Partial<RuntimeDependencies> = {}): Oper
         else if (url.pathname === "/api/card-studio/webhooks/shopify") response = await handleCardShopifyWebhook(request, env, deps);
         else if (url.pathname === "/api/commerce/readiness") response = handleCommerceReadiness(env);
         else if (url.pathname === "/api/commerce/products/preview") response = await handleDigitalProductPreview(request);
+        else if (url.pathname.startsWith("/api/commerce/products/")) response = await purchaseRoute(request, env, deps);
         else if (url.pathname === "/api/commerce/operator/commands") response = await handleCommerceCommand(request, env, requestId, deps);
         else if (url.pathname === "/api/commerce/paypal/return") response = await handlePayPalReturn(request, env, deps);
         else if (url.pathname === "/api/commerce/paypal/cancel") response = await handlePayPalCancel(request, env);

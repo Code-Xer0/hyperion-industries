@@ -6,7 +6,8 @@ import { HttpError, jsonResponse, readJsonBody, requireObject } from './http';
 import { constantTimeEqual, sha256 } from './operator-auth';
 import { createPaymentCheckout, type PaymentProvider } from './payments';
 import { capturePayPalOrder, verifyPayPalWebhook } from './paypal';
-import { verifyStripeWebhook } from './stripe';
+import { digitalEvent, paypalAmount, paymentMatches } from './purchases';
+import { stripeConfigurationPosture, verifyStripeWebhook } from './stripe';
 import type { Env, RuntimeDependencies } from './types';
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -25,6 +26,7 @@ interface CommerceCommand {
   currency: 'USD';
   description: string;
   idempotency_key: string;
+  installment?: {phase:'deposit'|'balance';total_minor:number};
 }
 
 function requireDb(env: Env): D1Database {
@@ -45,7 +47,11 @@ function canonical(value: unknown): string {
 function commandFrom(value: unknown): CommerceCommand {
   const body = requireObject(value);
   if (!validateCommand(body)) throw new HttpError(400, 'commerce_command_invalid', 'The commerce command is invalid.');
-  return body as unknown as CommerceCommand;
+  const command = body as unknown as CommerceCommand;
+  if (command.source_ref.startsWith('pur_') || command.source_ref.startsWith('balance_') || command.proposal_ref.startsWith('balance_')) {
+    throw new HttpError(400,'reserved_reference','Use an unprefixed proposal and source reference.');
+  }
+  return command;
 }
 
 async function cardStudioAmount(db: D1Database, command: CommerceCommand) {
@@ -73,12 +79,36 @@ async function cardStudioAmount(db: D1Database, command: CommerceCommand) {
   return { amount, description: `${item.name} × ${row.quantity}` };
 }
 
+// The original reference remains reserved by the deposit. A balance needs
+// its own operator release and provider idempotency key for the same revision.
+export async function resolveInstallment(db:D1Database, command:CommerceCommand):Promise<CommerceCommand> {
+  const part = command.installment;
+  if (!part) return command;
+  if (!['forge','live_site','chronos'].includes(command.source_type) ||
+      command.source_ref.length > 88 || command.proposal_ref.length > 88 ||
+      part.total_minor - command.amount_minor < 50) {
+    throw new HttpError(400,'invalid_installment','Installments require a custom proposal with two payable amounts.');
+  }
+  if (part.phase==='deposit') return {...command,description:'Deposit · '+command.description};
+  const prior = await db.prepare(`SELECT a.amount_minor, r.total_minor FROM commerce_checkout_attempts a
+    JOIN commerce_checkout_releases r ON a.proposal_ref=r.proposal_ref
+    WHERE a.proposal_ref=? AND a.source_type=? AND a.source_ref=? AND a.revision_hash=?
+    AND a.state='paid' AND r.installment='deposit' AND r.state='checkout_created'`)
+    .bind(command.proposal_ref,command.source_type,command.source_ref,command.revision_hash)
+    .first<{amount_minor:number;total_minor:number}>();
+  if (!prior || prior.total_minor!==part.total_minor || prior.amount_minor+command.amount_minor!==prior.total_minor) {
+    throw new HttpError(409,'deposit_required','The deposit receipt and remaining amount must match the same proposal.');
+  }
+  return {...command,source_ref:'balance_'+command.source_ref, proposal_ref:'balance_'+command.proposal_ref,
+    description:'Balance · '+command.description};
+}
+
 async function stagedRelease(db: D1Database, command: CommerceCommand) {
   return db.prepare(
-    `SELECT release_id, source_ref, revision_hash, provider, amount_minor, currency, description, state
+    `SELECT release_id, installment, total_minor, source_type, source_ref, revision_hash, provider, amount_minor, currency, description, state
        FROM commerce_checkout_releases WHERE proposal_ref = ? LIMIT 1`,
   ).bind(command.proposal_ref).first<{
-    release_id: string; source_ref: string; revision_hash: string; provider: string; amount_minor: number;
+    release_id: string; installment:string; total_minor:number; source_type: string; source_ref: string; revision_hash: string; provider: string; amount_minor: number;
     currency: string; description: string; state: string;
   }>();
 }
@@ -86,15 +116,17 @@ async function stagedRelease(db: D1Database, command: CommerceCommand) {
 export async function handleCommerceCommand(request: Request, env: Env, requestId: string, deps: RuntimeDependencies): Promise<Response> {
   const authorization = await authorizeCommerce(request, env);
   const db = requireDb(env);
-  const command = commandFrom(await readJsonBody(request, 16 * 1024));
+  const command = await resolveInstallment(db,commandFrom(await readJsonBody(request, 16 * 1024)));
+  const phase = command.installment?.phase ?? 'full';
+  const total = command.installment?.total_minor ?? command.amount_minor;
   const now = deps.now().toISOString();
   const commandHash = await sha256(canonical(command));
 
   if (command.action === 'stage_checkout') {
     const existing = await stagedRelease(db, command);
     if (existing) {
-      const matches = constantTimeEqual(existing.revision_hash, command.revision_hash)
-        && existing.source_ref === command.source_ref && existing.provider === command.provider
+      const matches = existing.installment === phase && existing.total_minor === total && constantTimeEqual(existing.revision_hash, command.revision_hash)
+        && existing.source_type === command.source_type && existing.source_ref === command.source_ref && existing.provider === command.provider
         && Number(existing.amount_minor) === command.amount_minor && existing.currency === command.currency;
       if (!matches) throw new HttpError(409, 'commerce_release_conflict', 'A different staged release already exists for this proposal.');
       return jsonResponse({ ok: true, duplicate: true, release_id: existing.release_id, state: existing.state, provider_network_called: false });
@@ -103,11 +135,11 @@ export async function handleCommerceCommand(request: Request, env: Env, requestI
     await db.prepare(
       `INSERT INTO commerce_checkout_releases
        (release_id, proposal_ref, source_type, source_ref, revision_hash, provider, amount_minor, currency,
-        description, state, command_hash, consumer_id, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'staged', ?, ?, ?, ?)`,
+        description, state, command_hash, consumer_id, created_at, updated_at, installment, total_minor)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'staged', ?, ?, ?, ?, ?, ?)`,
     ).bind(releaseId, command.proposal_ref, command.source_type, command.source_ref, command.revision_hash,
       command.provider, command.amount_minor, command.currency, command.description, commandHash,
-      authorization.consumerId, now, now).run();
+      authorization.consumerId, now, now, phase, total).run();
     return jsonResponse({ ok: true, duplicate: false, release_id: releaseId, state: 'staged', provider_network_called: false }, 201);
   }
 
@@ -117,7 +149,7 @@ export async function handleCommerceCommand(request: Request, env: Env, requestI
 
   const release = await stagedRelease(db, command);
   if (!release || release.state !== 'staged') throw new HttpError(409, 'commerce_release_required', 'A staged checkout release is required before provider checkout.');
-  if (!constantTimeEqual(release.revision_hash, command.revision_hash) || release.source_ref !== command.source_ref
+  if (release.installment !== phase || release.total_minor !== total || !constantTimeEqual(release.revision_hash, command.revision_hash) || release.source_type !== command.source_type || release.source_ref !== command.source_ref
     || release.provider !== command.provider || Number(release.amount_minor) !== command.amount_minor || release.currency !== command.currency) {
     throw new HttpError(409, 'commerce_release_conflict', 'The checkout command does not match the staged release.');
   }
@@ -195,21 +227,13 @@ export async function handlePayPalReturn(request: Request, env: Env, deps: Runti
   if (!row || row.provider !== 'paypal' || row.state !== 'approval_pending' || row.provider_checkout_ref !== orderId || !constantTimeEqual(await sha256(state), row.return_state_hash)) throw new HttpError(409, 'paypal_return_conflict', 'The PayPal return does not match the pending approval.');
   const capture = await capturePayPalOrder(env, deps, orderId, `capture:${attemptId}`);
   const captureRecord = (((capture.purchase_units as Array<Record<string, unknown>> | undefined)?.[0]?.payments as { captures?: Array<Record<string, unknown>> } | undefined)?.captures ?? [])[0];
-  const eventId = String(captureRecord?.id ?? orderId);
-  const payloadHash = await sha256(canonical(capture));
-  const now = deps.now().toISOString();
-  const receiptId = generatedId('cpr', deps);
-  const outboxId = generatedId('cro', deps);
-  await db.batch([
-    db.prepare(`INSERT INTO commerce_payment_receipts (receipt_id, attempt_id, proposal_ref, provider, provider_event_id, state, amount_minor, currency, payload_hash, occurred_at, created_at) VALUES (?, ?, ?, 'paypal', ?, 'paid', ?, ?, ?, ?, ?)`)
-      .bind(receiptId, attemptId, row.proposal_ref, eventId, row.amount_minor, row.currency, payloadHash, now, now),
-    db.prepare(`INSERT INTO commerce_receipt_outbox (outbox_id, receipt_id, state, created_at) VALUES (?, ?, 'held_for_review', ?)`).bind(outboxId, receiptId, now),
-    db.prepare(`UPDATE commerce_checkout_attempts SET state = 'paid', updated_at = ? WHERE attempt_id = ? AND state = 'approval_pending'`).bind(now, attemptId),
-    ...(row.source_type === 'card_studio' ? [
-      db.prepare(`UPDATE card_studio_order_intents SET status = 'paid', updated_at = ? WHERE intent_id = ?`).bind(now, row.source_ref),
-      db.prepare(`UPDATE card_studio_projects SET status = 'paid', updated_at = ? WHERE project_id = (SELECT project_id FROM card_studio_order_intents WHERE intent_id = ?)`).bind(now, row.source_ref),
-    ] : []),
-  ]);
+  const evidence = paypalAmount(captureRecord?.amount);
+  if (!captureRecord?.id || captureRecord.status !== 'COMPLETED' || capture.id !== orderId ||
+      !paymentMatches(row.amount_minor,evidence.amount,evidence.currency)) {
+    throw new HttpError(409,'capture_mismatch','Capture details do not match the approved order.');
+  }
+  await applyProviderReceipt(db,deps,{provider:'paypal',eventId:String(captureRecord.id),state:'paid',
+    payloadHash:await sha256(canonical(capture)),checkoutRef:orderId,sourceRef:row.source_ref,...evidence});
   return Response.redirect(`${new URL(env.SITE_ORIGIN || 'https://hyperion-industries.dev').origin}/${row.source_type === 'card_studio' ? 'card-studio' : 'store'}?payment=confirmed`, 303);
 }
 
@@ -232,7 +256,7 @@ async function receiptAttempt(db: D1Database, provider: string, checkoutRef: str
   if (checkoutRef) {
     const row = await db.prepare(`SELECT attempt_id, source_type, source_ref, proposal_ref, state, amount_minor, currency FROM commerce_checkout_attempts WHERE provider = ? AND provider_checkout_ref = ? LIMIT 1`)
       .bind(provider, checkoutRef).first<{ attempt_id: string; source_type: string; source_ref: string; proposal_ref: string; state: string; amount_minor: number; currency: string }>();
-    if (row) return row;
+    return row;
   }
   return sourceRef ? db.prepare(`SELECT attempt_id, source_type, source_ref, proposal_ref, state, amount_minor, currency FROM commerce_checkout_attempts WHERE provider = ? AND source_ref = ? LIMIT 1`)
     .bind(provider, sourceRef).first<{ attempt_id: string; source_type: string; source_ref: string; proposal_ref: string; state: string; amount_minor: number; currency: string }>() : null;
@@ -241,7 +265,7 @@ async function receiptAttempt(db: D1Database, provider: string, checkoutRef: str
 async function applyProviderReceipt(
   db: D1Database,
   deps: RuntimeDependencies,
-  input: { provider: 'paypal' | 'stripe'; eventId: string; state: 'paid' | 'cancelled' | 'refunded'; payloadHash: string; checkoutRef: string | null; sourceRef: string | null },
+  input: { provider: 'paypal' | 'stripe'; eventId: string; state: 'paid' | 'cancelled' | 'refunded'; payloadHash: string; amount: unknown; currency: unknown; checkoutRef: string | null; sourceRef: string | null },
 ) {
   const prior = await db.prepare(`SELECT receipt_id, payload_hash, state FROM commerce_payment_receipts WHERE provider = ? AND provider_event_id = ? LIMIT 1`)
     .bind(input.provider, input.eventId).first<{ receipt_id: string; payload_hash: string; state: string }>();
@@ -251,6 +275,15 @@ async function applyProviderReceipt(
     throw new HttpError(409, 'commerce_webhook_conflict', 'A conflicting provider event was quarantined.');
   }
   const attempt = await receiptAttempt(db, input.provider, input.checkoutRef, input.sourceRef);
+  if (attempt && input.state === 'paid' && (!input.checkoutRef ||
+      !paymentMatches(attempt.amount_minor,input.amount,input.currency) ||
+      (input.sourceRef && input.sourceRef !== attempt.source_ref))) {
+    throw new HttpError(409,'capture_mismatch','Payment evidence does not match the approved order.');
+  }
+  if (attempt && ((input.state !== 'refunded' && attempt.state !== 'approval_pending') ||
+      (input.state === 'refunded' && attempt.state !== 'paid'))) {
+    return {duplicate:false,applied:false,reason:'state_conflict'} as const;
+  }
   if (!attempt) return { duplicate: false, applied: false, reason: 'unmatched_attempt' } as const;
   const now = deps.now().toISOString();
   const receiptId = generatedId('cpr', deps);
@@ -292,7 +325,13 @@ export async function handlePayPalWebhook(request: Request, env: Env, deps: Runt
     : eventType === 'PAYMENT.CAPTURE.REFUNDED' ? 'refunded'
       : ['CHECKOUT.ORDER.VOIDED', 'PAYMENT.CAPTURE.DENIED'].includes(eventType) ? 'cancelled' : null;
   if (!state) return jsonResponse({ ok: true, applied: false, reason: 'event_not_actionable' });
-  return jsonResponse({ ok: true, ...await applyProviderReceipt(db, deps, { provider: 'paypal', eventId, state, payloadHash: await bytesHash(raw), checkoutRef, sourceRef }) });
+  if (state==='paid' && resource.status !== 'COMPLETED') return jsonResponse({ok:true,applied:false});
+  const evidence = paypalAmount(resource.amount);
+  const payment = String(related.capture_id || resource.id || '') || null;
+  const digital = await digitalEvent(db,deps,{provider:'paypal',id:eventId,purchase:sourceRef,checkout:checkoutRef,
+    payment,state,...evidence});
+  if (digital) return digital;
+  return jsonResponse({ ok: true, ...await applyProviderReceipt(db, deps, { provider: 'paypal', eventId, state, payloadHash: await bytesHash(raw), checkoutRef, sourceRef,...evidence }) });
 }
 
 export async function handleStripeWebhook(request: Request, env: Env, deps: RuntimeDependencies): Promise<Response> {
@@ -310,12 +349,20 @@ export async function handleStripeWebhook(request: Request, env: Env, deps: Runt
   const eventType = event.type;
   const state = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(eventType) ? 'paid'
     : ['checkout.session.expired', 'checkout.session.async_payment_failed'].includes(eventType) ? 'cancelled'
-      : eventType === 'charge.refunded' ? 'refunded' : null;
-  if (!state) return jsonResponse({ ok: true, applied: false, reason: 'event_not_actionable' });
+      : eventType === 'charge.refunded' ? 'refunded' : eventType === 'charge.dispute.created' ? 'disputed' : null;
+  if (!state || event.livemode !== stripeConfigurationPosture(env).liveEnabled ||
+      (state === 'paid' && (object.payment_status !== 'paid' || object.mode !== 'payment'))) {
+    return jsonResponse({ ok: true, applied: false, reason: 'event_not_actionable' });
+  }
   const checkoutRef = eventType.startsWith('checkout.session') ? String(object.id ?? '') || null : null;
   const sourceRef = String(object.client_reference_id ?? metadata.hyperion_reference ?? '') || null;
+  const evidence = {amount:object.amount_total,currency:object.currency};
+  const digital = await digitalEvent(db,deps,{provider:'stripe',id:event.id,purchase:sourceRef,checkout:checkoutRef,
+    payment:String(object.payment_intent || '') || null,state,...evidence});
+  if (digital) return digital;
+  if (state === 'disputed') return jsonResponse({ok:true,applied:false,reason:'operator_review'});
   const rawBytes = new TextEncoder().encode(raw).buffer;
-  return jsonResponse({ ok: true, ...await applyProviderReceipt(db, deps, { provider: 'stripe', eventId: event.id, state, payloadHash: await bytesHash(rawBytes), checkoutRef, sourceRef }) });
+  return jsonResponse({ ok: true, ...await applyProviderReceipt(db, deps, { provider: 'stripe', eventId: event.id, state, payloadHash: await bytesHash(rawBytes), checkoutRef, sourceRef,...evidence }) });
 }
 
 export async function handleCommerceReceiptFeed(request: Request, env: Env): Promise<Response> {

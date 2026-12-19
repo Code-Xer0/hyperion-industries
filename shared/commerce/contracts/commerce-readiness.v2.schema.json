@@ -7,6 +7,16 @@
   "required": ["contract_version", "generated_at", "release_state", "providers", "card_studio", "forge", "operations"],
   "properties": {
     "contract_version": { "const": "hyperion.commerce-readiness/2" },
+    "digital_checkout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "providers", "mode"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "providers": { "type": "array", "items": { "enum": ["stripe", "paypal"] } },
+        "mode": { "const": "sandbox" }
+      }
+    },
     "generated_at": { "type": "string", "format": "date-time" },
     "release_state": { "enum": ["payments_not_yet_active", "sandbox_ready_for_operator_test"] },
     "providers": {

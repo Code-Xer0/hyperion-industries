@@ -584,3 +584,20 @@ test('client-room access fails closed when authority or delivery configuration i
   assert.equal(payload.source_posture, 'managed_account_unavailable');
   assert.equal(calls, 0);
 });
+
+test('release media handles seeking, suffixes, cache validation and absent objects', async () => {
+  const {serveMedia} = await import('../src/media.js');
+  const asset = {type:'video/mp4',size:10,key:'sha256/demo',hash:'demo'};
+  const bucket = {head:async()=>({size:10}),get:async(key,{range})=>({size:10,body:'abcdefghij'.slice(range?.offset,range ? range.offset+range.length : undefined)})};
+  const read = (headers={}, method='GET') => serveMedia(new Request('https://hyperion-industries.dev/film.mp4',{headers,method}),asset,bucket);
+  const clip = await read({range:'bytes=2-4'});
+  assert.equal(clip.status,206);
+  assert.equal(clip.headers.get('content-range'),'bytes 2-4/10');
+  assert.equal(await clip.text(),'cde');
+  assert.equal(await (await read({range:'bytes=-3'})).text(),'hij');
+  assert.equal((await read({range:'bytes=11-'})).status,416);
+  assert.equal((await read({'if-none-match':'"demo"'})).status,304);
+  assert.equal((await read({},'HEAD')).headers.get('content-length'),'10');
+  bucket.get=async()=>null;
+  assert.equal((await read()).status,503);
+});

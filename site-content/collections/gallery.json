@@ -1,5 +1,26 @@
 [
   {
+    "src": "/assets/screening/desktop-954.webp",
+    "film": "desktop",
+    "label": "Tal.OS Desktop",
+    "desc": "Linux desktop theme preview",
+    "type": "Films"
+  },
+  {
+    "src": "/assets/screening/sensors-85.webp",
+    "film": "sensors",
+    "label": "Pandora Sensor Platform",
+    "desc": "Optional monitoring for Forge and Rackworks",
+    "type": "Films"
+  },
+  {
+    "src": "/assets/screening/cerberus-85.webp",
+    "film": "cerberus",
+    "label": "Cerberus",
+    "desc": "Touch console preview",
+    "type": "Films"
+  },
+  {
     "src": "/assets/operators/deus-x-portrait-complete.png",
     "label": "Avatar base",
     "desc": "",
@@ -13,8 +34,8 @@
   },
   {
     "src": "/assets/uploads/20240801_103026.jpg",
-    "label": "",
-    "desc": "",
+    "label": "Workshop reference",
+    "desc": "From the build archive",
     "type": "References",
     "reference": true
   }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import StatusChip from './StatusChip';
 import './RoomShell.css';
 
@@ -18,6 +18,7 @@ export default function RoomShell({
   className = '',
 }) {
   const location = useLocation();
+  const reduced = useReducedMotion();
   const navigate = useNavigate();
   const panelRef = useRef(null);
   const fallback = defaultStation || stations[0]?.id;
@@ -73,7 +74,16 @@ export default function RoomShell({
               type="button"
               role="tab"
               aria-selected={station.id === active}
-              aria-controls={`room-panel-${station.id}`}
+              aria-controls={station.id === active ? 'room-panel-' + active : undefined}
+              tabIndex={station.id === active ? 0 : -1}
+              onKeyDown={event => {
+                const options = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: stations.length - 1 };
+                if (!Object.hasOwn(options, event.key)) return;
+                event.preventDefault();
+                const next = stations[(options[event.key] + stations.length) % stations.length];
+                navigate({ pathname: location.pathname, search: location.search, hash: next.id });
+                document.getElementById('station-' + next.id)?.focus();
+              }}
               className={station.id === active ? 'is-active' : ''}
               onClick={() => selectStation(station.id)}
             >
@@ -104,7 +114,7 @@ export default function RoomShell({
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: direction * -16, scale: 0.998 }}
               transition={{
-                duration: 0.34,
+                duration: reduced ? 0 : 0.34,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >

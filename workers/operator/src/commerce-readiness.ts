@@ -1,3 +1,4 @@
+import { digitalReadiness } from "./purchases";
 import { jsonResponse } from "./http";
 import { shopifyConfigurationPosture } from "./shopify";
 import { paypalConfigurationPosture } from "./paypal";
@@ -27,6 +28,7 @@ export function commerceReadiness(env: Env) {
 
   return {
     contract_version: "hyperion.commerce-readiness/2",
+    digital_checkout: digitalReadiness(env),
     generated_at: new Date().toISOString(),
     release_state: sandboxCheckoutReady ? "sandbox_ready_for_operator_test" : "payments_not_yet_active",
     providers: {

@@ -21,7 +21,7 @@ import {
 import { publicIntakeAttribution } from '../../../shared/intake/attribution';
 import './IntakePage.css';
 
-const STEPS = ['Aperture', 'Handshake', 'Signal', 'Load / Limits', 'Fit', 'Review', 'Dispatch'];
+const STEPS = ['Project type', 'Contact', 'Goals', 'Constraints', 'Fit', 'Review', 'Send'];
 const LOCAL_PREFIX = 'hyperion-intake-v1';
 const LOCAL_RETENTION_MS = 14 * 24 * 60 * 60 * 1000;
 const API_ORIGIN = '';
@@ -106,7 +106,7 @@ function OperatorSignal({ effects, step }) {
 function LaneCards({ selected, onSelect }) {
   return (
     <fieldset className="intake-lane-fieldset">
-      <legend>Choose the signal that best matches the work</legend>
+      <legend>Choose a project type</legend>
       <div className="intake-lane-grid">
         {LANE_IDS.map((laneId) => {
           const lane = LANES[laneId];
@@ -243,7 +243,9 @@ export default function IntakePage({ resumeMode = false }) {
   }, [directLane, lane]);
 
   useEffect(() => {
+    const demos = new Map([['desktop', 'Tal.OS Desktop'], ['sensors', 'Pandora Sensor Platform'], ['cerberus', 'Cerberus']]);
     const prefillByLane = {
+      general: { answerId: 'general.outcome', values: [...demos.keys()] },
       'live-sites': { answerId: 'live_site_package', values: ['signal', 'presence', 'system', 'infrastructure'] },
       continuity: { answerId: 'continuity_service', values: ['assessment', 'setup', 'migration', 'team'] },
     };
@@ -254,7 +256,8 @@ export default function IntakePage({ resumeMode = false }) {
     if (prefillApplied.current === prefillKey) return;
     prefillApplied.current = prefillKey;
     if (definition.values.includes(value)) {
-      setAnswers((current) => ({ ...current, [definition.answerId]: current[definition.answerId] || value }));
+      const answer = directLane === 'general' ? 'I would like a demonstration of ' + demos.get(value) + '.' : value;
+      setAnswers((current) => ({ ...current, [definition.answerId]: current[definition.answerId] || answer }));
     }
   }, [directLane]);
 
@@ -547,7 +550,7 @@ export default function IntakePage({ resumeMode = false }) {
       const section = step === 2 ? 'signal' : 'load';
       return (
         <fieldset className="intake-question-set">
-          <legend>{step === 2 ? 'Describe the signal' : 'Define load, limits, and known unknowns'}</legend>
+          <legend>{step === 2 ? 'Describe your goals' : 'Budget, timing and constraints'}</legend>
           {visibleQuestions(section).map((question) => <Question key={question.id} question={question} value={{ current: answers[question.id], whenValue: question.when ? answers[question.when.field] : undefined }} onChange={updateAnswer} />)}
         </fieldset>
       );
@@ -582,27 +585,27 @@ export default function IntakePage({ resumeMode = false }) {
         <h2>Dispatch to the review queue.</h2>
         <p>This creates one immutable submission revision, one evidence-linked routing decision, one receipt, one metadata-only audit event, and a held-for-review outbox record.</p>
         {serviceReadiness?.storage === 'configuration_required' && <p className="intake-service-warning" role="alert">The receiving service is not ready. Your local draft is safe; dispatch is paused.</p>}
-        <button type="button" className="intake-button is-primary is-large" onClick={submit} disabled={submitting || serviceReadiness?.storage === 'configuration_required'}>{submitting ? 'Receiving signal…' : 'Dispatch for operator review'}</button>
+        <button type="button" className="intake-button is-primary is-large" onClick={submit} disabled={submitting || serviceReadiness?.storage === 'configuration_required'}>{submitting ? 'Sending…' : 'Send for review'}</button>
       </div>
     );
   };
 
   const stepDescription = [
-    'Name the continuity failure and open the narrowest useful lane.', 'Add only the contact detail needed for follow-up.', 'State the outcome in your own language.',
-    'Make constraints and unknowns visible.', 'Inspect the rule evidence and proposed route.', 'Correct the signal before it becomes immutable.',
-    'Stop at the operator-review boundary.',
+    'Select the option that comes closest to your project.', 'Add only the contact detail needed for follow-up.', 'State the outcome in your own language.',
+    'Make constraints and unknowns visible.', 'Check how we classified your request.', 'Check your answers before sending.',
+    'A member of the team will review your request.',
   ][step];
 
   return (
     <main className="intake-page" data-effects={effects}>
       <div className="intake-shell">
         <aside className={`intake-operator-panel is-${laneDefinition?.accent || 'cyan'}`}>
-          <div className="intake-brand-line"><span>HYPERION // ASSESSMENT INTAKE</span><small>PUBLIC EDGE · v{CONTRACT_VERSION}</small></div>
+          <div className="intake-brand-line"><span>HYPERION // ASSESSMENT INTAKE</span><small>FORM · v{CONTRACT_VERSION}</small></div>
           <OperatorSignal effects={effects} step={step} />
           <div className="intake-operator-copy">
-            <p className="intake-kicker">Operator signal</p>
-            <h1>{laneDefinition?.name || 'Find the right lane.'}</h1>
-            <p>{laneDefinition?.operatorLine || 'Seven routes. One truthful stop: a human reviews every dispatch.'}</p>
+            <p className="intake-kicker">Your project</p>
+            <h1>{laneDefinition?.name || 'Start a project.'}</h1>
+            <p>{laneDefinition?.operatorLine || 'Choose a service, describe your goals and review your answers before sending.'}</p>
           </div>
           <div className="intake-effects">
             <label htmlFor="effects-mode"><Sparkles size={14} aria-hidden="true" />Effects</label>

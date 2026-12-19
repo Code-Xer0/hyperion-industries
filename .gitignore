@@ -48,3 +48,5 @@ private/
 HYPERION_POSTURE.md
 CLAUDE.md
 AGENTS.md
+
+.release/

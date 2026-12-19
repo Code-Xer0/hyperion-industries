@@ -6,10 +6,10 @@ export interface StripeCheckoutResult { checkoutId: string; checkoutUrl: string 
 
 function secret(env: Env): string {
   const value = env.STRIPE_RESTRICTED_KEY?.trim() || env.STRIPE_SECRET_KEY?.trim() || '';
-  if (!/^sk_(test|live)_[A-Za-z0-9]{16,}$/.test(value)) {
+  if (!/^(sk|rk)_(test|live)_[A-Za-z0-9]{16,}$/.test(value)) {
     throw new HttpError(503, 'stripe_not_configured', 'Stripe Checkout is not configured.');
   }
-  if (value.startsWith('sk_live_') && env.STRIPE_LIVE_PAYMENTS_ENABLED?.trim().toLowerCase() !== 'true') {
+  if (value.includes('_live_') && env.STRIPE_LIVE_PAYMENTS_ENABLED?.trim().toLowerCase() !== 'true') {
     throw new HttpError(503, 'stripe_live_not_authorized', 'Live Stripe payment capture is not authorized.');
   }
   return value;
@@ -18,13 +18,13 @@ function secret(env: Env): string {
 export function stripeConfigurationPosture(env: Env) {
   try {
     const value = secret(env);
-    return { configured: true, environment: value.startsWith('sk_live_') ? 'live' : 'sandbox', liveEnabled: value.startsWith('sk_live_') } as const;
+    return { configured: true, environment: value.includes('_live_') ? 'live' : 'sandbox', liveEnabled: value.includes('_live_') } as const;
   } catch {
     return { configured: false, environment: 'sandbox', liveEnabled: false } as const;
   }
 }
 
-function client(env: Env, deps: RuntimeDependencies): Stripe {
+export function client(env: Env, deps: RuntimeDependencies): Stripe {
   return new Stripe(secret(env), {
     apiVersion: '2026-07-29.dahlia',
     httpClient: Stripe.createFetchHttpClient(deps.fetcher),
@@ -47,6 +47,8 @@ export async function createStripeCheckout(
   const stripe = client(env, deps);
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
+    integration_identifier: 'hosted_web_0001',
+    payment_intent_data: { metadata: { hyperion_reference: input.referenceId } },
     client_reference_id: input.referenceId,
     success_url: input.successUrl,
     cancel_url: input.cancelUrl,

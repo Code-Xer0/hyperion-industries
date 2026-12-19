@@ -10,10 +10,10 @@ export const DEFAULT_OG_IMAGE = '/assets/branding/hyperion/hyperion-link-preview
 const fixedRoutes = [
   {
     path: '/',
-    title: 'Hyperion Industries | Stratified Systems',
+    title: 'Hyperion Industries | Systems Engineering Studio',
     description: 'Minneapolis-based Hyperion Industries integrates people, AI, software, data, infrastructure, hardware, workflow, and governance into coherent operational systems.',
     summary: PUBLIC_DOCTRINE.summary,
-    maturity: 'PUBLIC EDGE · SOFT LAUNCH',
+    maturity: 'BY INQUIRY',
     schemaType: 'WebSite',
     sourceFiles: ['src/pages/HomePage.jsx', 'src/data/publicCity.js', 'src/data/seoRoutes.js'],
     relatedPaths: ['/store', '/intake', '/systems', '/forge', '/card-studio'],
@@ -158,9 +158,9 @@ const fixedRoutes = [
   },
   {
     path: '/services',
-    title: 'Hyperion Services | Live Site Series',
-    description: 'Conversion-focused sites and governed intake systems from a focused launch page through durable public-and-operator infrastructure.',
-    summary: 'Cinematic public sites connected to clear conversion and governed operating handoff.',
+    title: 'Software, AI and Integration Services | Hyperion Industries',
+    description: 'Explore custom software, local AI planning, workstation integration and the Live Site Series from Hyperion Industries.',
+    summary: 'Connect your software and hardware to the way your team works.',
     maturity: 'COMMERCIAL LANE · PROPOSAL FIRST',
     schemaType: 'Service',
     aliases: ['/live-site-series'],

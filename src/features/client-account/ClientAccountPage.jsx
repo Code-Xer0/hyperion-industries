@@ -1,3 +1,4 @@
+import { PurchaseHistory } from '../digital-products/Purchases';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -135,15 +136,15 @@ export default function ClientAccountPage() {
           <div>
             <Link to="/"><ArrowLeft size={14} />Return to the city</Link>
             <span>HYPERION // PRIVATE CLIENT ROOM</span>
-            <h1>{signedIn ? `Welcome back, ${accountName}.` : 'Your build history, without the back-office noise.'}</h1>
+            <h1>{signedIn ? `Welcome back, ${accountName}.` : 'Your projects and orders.'}</h1>
             <p>{signedIn
               ? 'Saved-build references and approved milestones stay tied to your HypRM relationship record. Engineering and pricing authority remain in their own systems.'
-              : 'A single-use email link opens a 14-day HttpOnly session. No password, CRM record, or secret token is stored in browser JavaScript.'}</p>
+              : 'Sign in by email to review your saved builds and project updates.'}</p>
           </div>
           <aside>
             <ShieldCheck />
-            <span>Authority boundary</span>
-            <strong>HypRM projection</strong>
+            <span>Private access</span>
+            <strong>Client records</strong>
             <small>Client-visible records only · no internal notes</small>
           </aside>
         </header>
@@ -158,6 +159,7 @@ export default function ClientAccountPage() {
           {signedIn && <button type="button" onClick={signOut}><LogOut size={14} />Sign out</button>}
         </section>
 
+        {signedIn && <PurchaseHistory />}
         {!signedIn && (
           <section className="client-room-entry">
             <div>

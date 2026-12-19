@@ -18,9 +18,9 @@ export default function FoundersPage() {
           aria-hidden="true"
         />
         <div className="ops-intro">
-          <span className="label">Founding Operators</span>
+          <span className="label">Founders</span>
           <h2 className="h2">Meet the <em>founders.</em></h2>
-          <p className="body-lead">A small, focused team building the software, hardware, and deployment lanes behind Hyperion.</p>
+          <p className="body-lead">A small, focused team building the software, hardware, and integrations behind Hyperion.</p>
         </div>
         <div className="ops-grid">
           {operators.map((op, i) => (
@@ -62,8 +62,8 @@ export default function FoundersPage() {
 
       <RoomShell
         eyebrow="Operators District / Public Roster"
-        title="Founding Operators"
-        summary="The people accountable for Hyperion's public systems, fabrication, and operating posture."
+        title="Founders"
+        summary="Meet the people building Hyperion’s hardware and software."
         status="PUBLIC PROFILES"
         tone="map"
         stations={[{ id: 'roster', label: 'Roster' }, { id: 'doctrine', label: 'Doctrine' }, { id: 'contact', label: 'Contact' }]}
