@@ -1,3 +1,4 @@
+import { Film } from '../city/Cinema';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
@@ -24,6 +25,7 @@ export default function ChronosPage() {
             <div className="commercial-actions">
               <a className="btn btn-gold" href="https://chr0nos.app">Open the public beta <ExternalLink size={15} /></a>
               <Link className="btn btn-ghost" to="/intake/continuity?service=assessment&source=chronos">Book an archive assessment</Link>
+              <Film id="chronos">Watch 0.2.4 preview</Film>
             </div>
           </div>
           <aside className="commercial-rail" aria-label="CHR0N.OS public posture">

@@ -113,9 +113,9 @@ export const cityFamilies = [
         keywords: ['rack', 'nodes', 'power', 'fabric', 'topology', 'configurator'],
         previewMedia: forgeVideo('gpu-telemetry', 'Pandora Rackworks planning surface'),
       }),
-      route('/talos', 'Tal.OS Desktop', 'infrastructure', { keywords: ['desktop', 'linux', 'control tower'], previewImage: '/assets/screening/desktop-954.webp' }),
-      route('/pandora/sensors', 'Pandora Sensor Platform', 'infrastructure', { keywords: ['forge', 'rackworks', 'telemetry'], previewImage: '/assets/screening/sensors-85.webp' }),
-      route('/cerberus', 'Cerberus', 'infrastructure', { keywords: ['touchscreen', 'raspberry pi'], previewImage: '/assets/screening/cerberus-85.webp' }),
+      route('/talos', 'Tal.OS Desktop', 'infrastructure', { keywords: ['desktop', 'linux', 'control tower'], previewImage: '/assets/screening/desktop-home.webp' }),
+      route('/pandora/sensors', 'Pandora Sensor Platform', 'infrastructure', { keywords: ['forge', 'rackworks', 'telemetry'], previewImage: '/assets/screening/sensors-reactor.webp' }),
+      route('/cerberus', 'Cerberus', 'infrastructure', { keywords: ['touchscreen', 'raspberry pi'], previewImage: '/assets/screening/cerberus-edge.webp' }),
       route('/succession', 'Lifecycle Succession', 'infrastructure', { keywords: ['gpu', 'migration', 'doctrine'], previewMedia: forgeVideo('workspace-systems', 'Hyperion workspace systems in the Forge environment') }),
       route('/pandora-lite', 'Pandora Lite', 'infrastructure', { keywords: ['civic', 'concept', 'second life'], previewMedia: forgeVideo('custom-workstation', 'Custom Hyperion workstation build detail') }),
       route('/pandora-lite/configurator', 'Pandora Lite Grid Configurator', 'infrastructure', {

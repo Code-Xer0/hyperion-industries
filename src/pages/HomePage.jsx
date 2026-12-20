@@ -49,7 +49,7 @@ export default function HomePage() {
             </h2>
             <p>
               Launch an application, check what changed and adjust the workstation without losing your place.
-              See the desktop take shape in our native theme preview.
+              Watch Operator Red Mono run on a Linux workstation.
             </p>
             <div className="studio-actions">
               <Link className="studio-link" to="/talos">
@@ -61,8 +61,8 @@ export default function HomePage() {
           <Link to="/talos" className="studio-preview">
             <img
               loading="lazy"
-              src="/assets/screening/desktop-954.webp"
-              alt="Tal.OS Desktop with its launcher, Signals and Command open"
+              src="/assets/screening/desktop-cooling.webp"
+              alt="Tal.OS Command showing the cooling layout on a running desktop"
             />
           </Link>
         </section>

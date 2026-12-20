@@ -11,15 +11,15 @@
       }
     ]
   },
-  "cerberus": {
-    "sha256": "cc01baa1d84ece8854481f43d9475229991429454468f2614f6659e315e571ae",
-    "bytes": 1289554,
-    "duration": 20.0,
+  "chronos": {
+    "sha256": "172bae3176e7cc33310ab8f59c58a085f93b6158189cb2acdde4f673e98be942",
+    "bytes": 3258450,
+    "duration": 25.0,
     "tracks": [
       {
         "codec_name": "h264",
-        "width": 1280,
-        "height": 720
+        "width": 1440,
+        "height": 900
       },
       {
         "codec_name": "aac"
@@ -27,14 +27,14 @@
     ]
   },
   "desktop": {
-    "sha256": "4d3dfcfb99c0b7bd887f3f0750eb5aeea2005d3d5bac76c32d6232189a34ef30",
-    "bytes": 6581100,
-    "duration": 45.0,
+    "sha256": "2a698c3b94677ed7dc2164b8ca1dfbe8f6c4742578827cb0827e9050d5b6bfea",
+    "bytes": 23072713,
+    "duration": 48.0,
     "tracks": [
       {
         "codec_name": "h264",
-        "width": 1280,
-        "height": 720
+        "width": 1920,
+        "height": 1080
       },
       {
         "codec_name": "aac"
@@ -77,6 +77,21 @@
       }
     ]
   },
+  "mnemos": {
+    "sha256": "ef79585c2654ce198e56f624c1a8d41a29510eaddb2f35d95662f88e7d5e22af",
+    "bytes": 4809928,
+    "duration": 24.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "codec_name": "aac"
+      }
+    ]
+  },
   "operators": {
     "sha256": "3231ba1a778cb5d587f314a79807eab07a901586ff00205061cd2b3bb230ef82",
     "bytes": 565821,
@@ -102,14 +117,14 @@
     ]
   },
   "reel": {
-    "sha256": "6d5fa2752d0363f23a83f3201a92bba7836b1114fefe582e9d1c1e983eafa437",
-    "bytes": 2542463,
+    "sha256": "ccf74e35bb1adeaf0b902451d2b48dbac49f0ce5e10a926958b7fe01fbd46bc2",
+    "bytes": 3674391,
     "duration": 17.0,
     "tracks": [
       {
         "codec_name": "h264",
-        "width": 1280,
-        "height": 720
+        "width": 1440,
+        "height": 900
       },
       {
         "codec_name": "aac"
@@ -117,14 +132,14 @@
     ]
   },
   "sensors": {
-    "sha256": "912e57be02e7843191abcf9f39c444a8f18c2f4f82e61efa6f7aa845ad1e85d3",
-    "bytes": 1482274,
-    "duration": 20.0,
+    "sha256": "8470fbfe67e7538d5857cb28236d3e177a683c83e96b57b546a1d6d272cd569b",
+    "bytes": 5677810,
+    "duration": 24.0,
     "tracks": [
       {
         "codec_name": "h264",
-        "width": 1280,
-        "height": 720
+        "width": 1440,
+        "height": 900
       },
       {
         "codec_name": "aac"

@@ -6,7 +6,7 @@ import content from '../../site-content/collections/content.json';
 import './SubPage.css';
 
 const entries = [
-  { tag: 'Preview', title: 'Tal.OS Desktop', desc: 'A 45-second tour follows the native theme from the lock screen to the launcher, Signals and Command.', path: '/talos' },
+  { tag: 'Preview', title: 'Tal.OS Desktop', desc: 'A 48-second recording follows a workstation through the launcher, Command, cooling controls, Signals and the lock screen.', path: '/talos' },
   { tag: 'Building', title: 'Pandora Sensor Platform', desc: 'A dedicated panel brings temperature and component load to Forge workstations and Rackworks installations.', path: '/pandora/sensors' },
   { tag: 'Testing', title: 'Cerberus', desc: 'The touch console brings processor temperature, cooling, uplink history and alerts together on one screen.', path: '/cerberus' },
 ];

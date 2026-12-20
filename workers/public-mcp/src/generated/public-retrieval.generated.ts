@@ -431,12 +431,12 @@ export const PUBLIC_RETRIEVAL_MANIFEST = {
       "path": "/talos",
       "canonicalUrl": "https://hyperion-industries.dev/talos",
       "title": "Tal.OS Desktop | Hyperion Industries",
-      "description": "See the Tal.OS Desktop launcher, Signals and Command in a native Linux theme preview. Ask about a demo or a Forge workstation.",
+      "description": "See the Tal.OS Desktop launcher, Signals and Command on a Linux workstation. Ask about a demo or a Forge workstation.",
       "summary": "A Linux desktop that puts applications, notifications and system controls in one workspace.",
       "maturity": "IN DEVELOPMENT",
       "schemaType": "TechArticle",
       "indexable": true,
-      "image": "https://hyperion-industries.dev/assets/screening/desktop-954.webp",
+      "image": "https://hyperion-industries.dev/assets/screening/desktop-home.webp",
       "relatedRoutes": [
         "/forge",
         "/pandora",
@@ -449,12 +449,12 @@ export const PUBLIC_RETRIEVAL_MANIFEST = {
       "path": "/pandora/sensors",
       "canonicalUrl": "https://hyperion-industries.dev/pandora/sensors",
       "title": "Pandora Sensor Platform | Hyperion Industries",
-      "description": "Explore the optional Pandora Sensor Platform for Forge and Rackworks. See component temperatures and load using demo readings.",
-      "summary": "An optional monitoring panel for Forge workstations and Pandora Rackworks systems. Inspect processor load, temperature and cooling at the machine.",
+      "description": "Explore the optional Pandora Sensor Platform for Forge and Rackworks. Follow component load and temperatures on a running workstation.",
+      "summary": "Track the parts in your workstation or rack. Follow processor load, temperatures and cooling on a dedicated display for Forge or Pandora Rackworks.",
       "maturity": "DEMO · BY INQUIRY",
       "schemaType": "WebPage",
       "indexable": true,
-      "image": "https://hyperion-industries.dev/assets/screening/sensors-85.webp",
+      "image": "https://hyperion-industries.dev/assets/screening/sensors-reactor.webp",
       "relatedRoutes": [
         "/pandora",
         "/forge",
@@ -465,13 +465,13 @@ export const PUBLIC_RETRIEVAL_MANIFEST = {
       "id": "cerberus",
       "path": "/cerberus",
       "canonicalUrl": "https://hyperion-industries.dev/cerberus",
-      "title": "Cerberus Touch Console | Hyperion Industries",
-      "description": "Preview the Cerberus touchscreen for Raspberry Pi with simulated system readings, network activity and alert status.",
-      "summary": "A compact Raspberry Pi touch console for checking temperature, network traffic and alerts without switching screens.",
+      "title": "Cerberus Edge | Hyperion Industries",
+      "description": "Explore the Cerberus Edge network appliance, its Raspberry Pi touchscreen and operator portal.",
+      "summary": "A Raspberry Pi network appliance with a touchscreen and a web portal. Check the uplink at the device and review network activity from your browser.",
       "maturity": "IN DEVELOPMENT",
       "schemaType": "WebPage",
       "indexable": true,
-      "image": "https://hyperion-industries.dev/assets/screening/cerberus-85.webp",
+      "image": "https://hyperion-industries.dev/assets/screening/cerberus-edge.webp",
       "relatedRoutes": [
         "/talos",
         "/pandora/sensors",
@@ -501,11 +501,11 @@ export const PUBLIC_RETRIEVAL_MANIFEST = {
       "canonicalUrl": "https://hyperion-industries.dev/mnemos",
       "title": "Mnem.OS Archive | Hyperion Industries",
       "description": "In-development Mnem.OS route for memory, continuity, and interruption recovery.",
-      "summary": "A memory and continuity engine in development for context that persists under owner control.",
+      "summary": "Mnem.OS keeps project history and decisions available across sessions. You decide what to save.",
       "maturity": "IN DEVELOPMENT",
       "schemaType": "SoftwareApplication",
       "indexable": true,
-      "image": "https://hyperion-industries.dev/assets/city/proof/mnemos-development-smoke.png",
+      "image": "https://hyperion-industries.dev/assets/screening/mnemos-cockpit.webp",
       "relatedRoutes": [
         "/chronos",
         "/architecture",
@@ -846,7 +846,7 @@ export const PUBLIC_RETRIEVAL_MANIFEST = {
       "name": "Mnem.OS Archive",
       "route": "/mnemos",
       "canonicalUrl": "https://hyperion-industries.dev/mnemos",
-      "summary": "A memory and continuity engine in development for context that persists under owner control.",
+      "summary": "Mnem.OS keeps project history and decisions available across sessions. You decide what to save.",
       "maturity": "IN DEVELOPMENT",
       "availability": "Public information and inquiry only; no automatic engagement or deployment claim.",
       "intakeLane": "general"
@@ -1081,5 +1081,5 @@ export const PUBLIC_RETRIEVAL_MANIFEST = {
       }
     ]
   },
-  "sha256": "0ac1459e93c8d1095b42a54cfa037e5d171e2302731bc87e9edd3682d2b286ca"
+  "sha256": "2467b386841f0f328c2a0cc8bf4bbbdc3f61695525dd174277d6d0694e08fafb"
 } as const;

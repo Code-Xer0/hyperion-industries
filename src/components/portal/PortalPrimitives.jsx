@@ -1,3 +1,4 @@
+import { Film } from '../../city/Cinema';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { cityRoutes, getDistrict } from '../../data/publicCity';
@@ -277,15 +278,21 @@ export function DistrictLayout({ district }) {
     overview: (
       <div className="room-panel-grid district-room-overview">
         <div className="room-panel-copy">
-          <h2>{district.title}</h2>
-          <p>{district.summary}</p>
+          <h2>{district.id === 'mnemos' ? 'Pick up where you left off.' : district.title}</h2>
+          <p>{district.id === 'mnemos' ? 'Review proposed memories, follow their sources and revisit a project through its timeline.' : district.summary}</p>
           <blockquote>{district.doctrine}</blockquote>
           <div className="room-action-row">
             <PortalLink action={district.primaryCta} className="btn btn-gold" />
+            {district.id === "mnemos" && <Film id="mnemos" />}
             <PortalLink action={district.secondaryCta} className="btn btn-ghost" />
           </div>
         </div>
-        <DistrictDiagram district={district} />
+        {district.id === 'mnemos' ? (
+          <figure className="district-media">
+            <img src={district.media.src} alt={district.media.alt} />
+            <figcaption>{district.media.source}</figcaption>
+          </figure>
+        ) : <DistrictDiagram district={district} />}
       </div>
     ),
     proof: district.motion ? (

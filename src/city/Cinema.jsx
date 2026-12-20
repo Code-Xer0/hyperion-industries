@@ -4,22 +4,11 @@ import { Pause, Play, X } from 'lucide-react';
 import { getCityAmbientProfile, cityMotionManifest } from '../data/cityNavigation';
 
 const films = {
-  desktop: [
-    'Tal.OS Desktop',
-    '45',
-    'A native theme preview moves from the lock screen to the desktop, launcher, Signals, Command and dock.',
-  ],
-  sensors: [
-    'Pandora Sensor Platform',
-    '20',
-    'A monitoring panel shows node load, cooling, GPU and CPU readings for a simulated system.',
-  ],
-  cerberus: [
-    'Cerberus',
-    '20',
-    'The touchscreen shows temperature, fan speed, memory, network activity and alert status.',
-  ],
-  reel: ['On the bench', '17', 'A short tour of Tal.OS Desktop, the Pandora Sensor Platform and Cerberus.'],
+  desktop: ['Tal.OS Desktop', '48', 'Operator Red Mono on a live Linux desktop. Redaction mode replaces private notifications.'],
+  sensors: ['Pandora Sensor Platform', '24', 'Workstation readings from the Reactor, graphics, memory and processor views.'],
+  chronos: ['CHR0N.OS', '25', 'Version 0.2.4 running locally with public studio files. Follow the archive from the index to the constellation.'],
+  mnemos: ['Mnem.OS', '24', 'Operator 24 running in a separate workspace with starter records.'],
+  reel: ['On the bench', '17', 'Tal.OS Desktop, Pandora Sensor Platform, CHR0N.OS and Mnem.OS.'],
 };
 
 export function Film({ id, children }) {
@@ -71,7 +60,7 @@ export function Film({ id, children }) {
                 onError={() => setFailed(true)}
               />
             )}
-            <p>{description} Demo data. Music only.</p>
+            <p>{description} Music only.</p>
           </div>
         )}
       </dialog>

@@ -1,23 +1,30 @@
 [
   {
-    "src": "/assets/screening/desktop-954.webp",
+    "src": "/assets/screening/desktop-home.webp",
     "film": "desktop",
     "label": "Tal.OS Desktop",
-    "desc": "Linux desktop theme preview",
+    "desc": "Operator Red Mono on a Linux workstation",
     "type": "Films"
   },
   {
-    "src": "/assets/screening/sensors-85.webp",
+    "src": "/assets/screening/sensors-graphics.webp",
     "film": "sensors",
     "label": "Pandora Sensor Platform",
-    "desc": "Optional monitoring for Forge and Rackworks",
+    "desc": "Live hardware readings for Forge and Rackworks",
     "type": "Films"
   },
   {
-    "src": "/assets/screening/cerberus-85.webp",
-    "film": "cerberus",
-    "label": "Cerberus",
-    "desc": "Touch console preview",
+    "src": "/assets/screening/chronos-atlas.webp",
+    "film": "chronos",
+    "label": "CHR0N.OS",
+    "desc": "A local archive of studio work",
+    "type": "Films"
+  },
+  {
+    "src": "/assets/screening/mnemos-cockpit.webp",
+    "film": "mnemos",
+    "label": "Mnem.OS",
+    "desc": "From intake to the continuity timeline",
     "type": "Films"
   },
   {

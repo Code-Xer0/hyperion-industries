@@ -34,7 +34,7 @@
     },
     {
       "path": "site-content/collections/content.json",
-      "sha256": "5f5af25789c77f36cd306056c12b1efc3ad5dfcb1b9496931f0197db2a5542b8"
+      "sha256": "6e137314194c4ff6878815d966a29f960a171fab82226d9f8b6cf9c621441bf0"
     },
     {
       "path": "site-content/collections/destinations.json",
@@ -42,7 +42,7 @@
     },
     {
       "path": "site-content/collections/gallery.json",
-      "sha256": "7093403777bc5fa988069df0a258539b679882fed24888837d85f922b618c9ce"
+      "sha256": "b22cfaeb376c89c8961314a218a392c3ba06525d8895487295675a3f679c3756"
     },
     {
       "path": "site-content/collections/navigation.json",

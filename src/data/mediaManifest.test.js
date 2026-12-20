@@ -72,7 +72,7 @@ test('district films fit the automatic media budget, all screenings match their 
       assert.equal(entry.duration,8);
       assert.ok(video.length+statSync(localAsset(motion.assets[name].poster)).size <= HYPERION_MEDIA_MANIFEST.policy.initial_route_media_budget_bytes);
     } else {
-      assert.equal(entry.duration,{desktop:45,sensors:20,cerberus:20,reel:17}[name]);
+      assert.equal(entry.duration,{desktop:48,sensors:24,chronos:25,mnemos:24,reel:17}[name]);
       assert.equal(entry.tracks[1].codec_name,'aac');
     }
   }
