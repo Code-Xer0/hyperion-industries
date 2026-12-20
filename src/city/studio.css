@@ -412,8 +412,7 @@
   padding:8px; height:34px; width:34px; border-radius:50%;
 }
 .show-sensors .studio-display img { aspect-ratio:16/10; }
-.show-cerberus .studio-display img { aspect-ratio:3/2; }
-.show-cerberus figure { width:min(100%, 585px); justify-self:center; }
+.show-cerberus .studio-display img { aspect-ratio:16/10; object-fit:contain; background:#080506; }
 .studio-tour {
   display:flex;
   position:relative;
@@ -454,7 +453,7 @@
 }
 .studio-enlarged button { display:grid; place-items:center; height:48px; width:48px; border:0; background:none; color:white; }
 .studio-enlarged img { display:block; width:min(96vw,1920px); max-height:calc(96dvh - 50px); object-fit:contain; }
-.show-cerberus .studio-enlarged img { width:min(96vw,960px); }
+.show-cerberus .studio-enlarged img { width:min(96vw,1440px); }
 @media(max-width:610px){
   .showroom { padding-top:64px; }
   .showroom-copy .studio-label { font-size:10px; }

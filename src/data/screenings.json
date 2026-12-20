@@ -11,6 +11,21 @@
       }
     ]
   },
+  "cerberus": {
+    "sha256": "281b338f264bce24568dfe9d79c49bc5c33600ef749ddd50ddd86f442c1a91c7",
+    "bytes": 3024495,
+    "duration": 28.0,
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "codec_name": "aac"
+      }
+    ]
+  },
   "chronos": {
     "sha256": "172bae3176e7cc33310ab8f59c58a085f93b6158189cb2acdde4f673e98be942",
     "bytes": 3258450,

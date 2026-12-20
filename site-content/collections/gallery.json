@@ -14,6 +14,13 @@
     "type": "Films"
   },
   {
+    "src": "/assets/screening/cerberus-portal.webp",
+    "film": "cerberus",
+    "label": "Cerberus Edge",
+    "desc": "From the Pi touchscreen to the operator portal",
+    "type": "Films"
+  },
+  {
     "src": "/assets/screening/chronos-atlas.webp",
     "film": "chronos",
     "label": "CHR0N.OS",

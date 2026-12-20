@@ -258,7 +258,7 @@ export default function GalleryPage() {
       </div>
     ),
     proof: (
-      <div className="gallery-room-proof"><div className="sp-media-strip"><MediaFrame media={content.gallery.mediaStrip.image1} alt="Wide Hyperion brand plate" /><MediaFrame media={content.gallery.mediaStrip.image2} alt="Circular Hyperion avatar asset" /></div><div className="room-panel-copy"><h2>Behind the films</h2><p>Tal.OS and Pandora were recorded on a running workstation. CHR0N.OS uses public studio materials. Mnem.OS runs in a separate workspace with its starter records.</p></div></div>
+      <div className="gallery-room-proof"><div className="sp-media-strip"><MediaFrame media={content.gallery.mediaStrip.image1} alt="Wide Hyperion brand plate" /><MediaFrame media={content.gallery.mediaStrip.image2} alt="Circular Hyperion avatar asset" /></div><div className="room-panel-copy"><h2>Behind the films</h2><p>Tal.OS and Pandora were recorded on a running workstation. Cerberus shows the Pi and web portal with private information hidden. CHR0N.OS uses public studio materials. Mnem.OS runs in a separate workspace with its starter records.</p></div></div>
     ),
     next: (
       <div className="room-panel-grid"><div className="room-panel-copy"><h2>Follow the artifact to the work.</h2><p>Build proof lives in the Archive. Fabrication requests route through the Forge.</p><div className="room-action-row"><Link to="/build-archive" className="btn btn-gold">Open Build Archive</Link><Link to="/forge" className="btn btn-ghost">Enter the Forge</Link></div></div></div>

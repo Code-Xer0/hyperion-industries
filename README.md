@@ -19,7 +19,7 @@ Open [the local preview](http://127.0.0.1:4173). It runs the site router with lo
 
 ## Public media
 
-The desktop tour records the live Tal.OS shell in Operator Red Mono with redaction enabled. Pandora shows live component telemetry. The CHR0N.OS 0.2.4 development build indexes copies of public studio material. Mnem.OS Operator 24 uses an isolated starter workspace. Each browser film contains the app viewport only. The reel cuts between the four recordings. Music comes from the Hyperion score. The seven ambient loops use studio artwork. The Cerberus Pi image is an existing capture with the network name masked.
+The desktop tour records the live Tal.OS shell in Operator Red Mono with redaction enabled. Pandora shows live component telemetry. The CHR0N.OS 0.2.4 development build indexes copies of public studio material. Mnem.OS Operator 24 uses an isolated starter workspace. Each browser film contains the app viewport only. The reel cuts between the four recordings. Music comes from the Hyperion score. The seven ambient loops use studio artwork. Cerberus shows the live Pi interface and operator portal with network names, account details and findings masked.
 
 The media tests verify checksums, track types, automatic loading budgets and fast-start MP4 layout. The product videos load on request. The gallery and archive keep separate navigation. Victor’s profile bypasses the refreshed shell.
 

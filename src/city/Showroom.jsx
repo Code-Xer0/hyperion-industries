@@ -31,9 +31,11 @@ const screens = {
     note: 'These readings come from a running workstation. For a new build or a Rackworks installation, we check which parts expose readings and where the panel will be easiest to see.',
   },
   cerberus: {
+    film: 'cerberus',
     title: 'From the Pi to the portal',
     views: [
       ['Touchscreen', 'cerberus-edge', 'The Pi display shows temperature, memory, fan speed and uplink activity. The network name is hidden.'],
+      ['Web portal', 'cerberus-portal', 'Follow the same Pi from a browser. The system view tracks processor, memory and storage use.'],
     ],
     note: 'Check the appliance at a glance on the touchscreen. Open the authenticated portal for a closer look at device activity, traffic history and findings.',
   },

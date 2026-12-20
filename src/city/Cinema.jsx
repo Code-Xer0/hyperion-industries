@@ -5,6 +5,7 @@ import { getCityAmbientProfile, cityMotionManifest } from '../data/cityNavigatio
 
 const films = {
   desktop: ['Tal.OS Desktop', '48', 'Operator Red Mono on a live Linux desktop. Redaction mode replaces private notifications.'],
+  cerberus: ['Cerberus Edge', '28', 'A live Pi touchscreen and its web portal. Network names, account details and findings are hidden.'],
   sensors: ['Pandora Sensor Platform', '24', 'Workstation readings from the Reactor, graphics, memory and processor views.'],
   chronos: ['CHR0N.OS', '25', 'Version 0.2.4 running locally with public studio files. Follow the archive from the index to the constellation.'],
   mnemos: ['Mnem.OS', '24', 'Operator 24 running in a separate workspace with starter records.'],
